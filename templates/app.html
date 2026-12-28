@@ -1,0 +1,49 @@
+{#- One app. app: its entry in data/apps.toml. repo: its data from GitHub, or none. #}
+        <article>
+          <div>
+            <h2><a href="{{ app.page }}">{{ app.name }}</a></h2>
+            <p data-variant="note">
+              {%- if app.needs is defined %}{{ app.needs }}. {% endif %}
+              {%- if not repo %}Not released yet.
+              {%- else %}
+                {%- if repo.release %}<a href="{{ repo.release.url }}">{{ repo.release.label }}</a>, <time datetime="{{ repo.release.date }}">{{ repo.release.date | date(format="%-d %B %Y") }}</time>
+                {%- else %}Built from source{% endif %}, on <a href="{{ repo.url }}">GitHub</a>.
+              {%- endif %}
+              {%- if app.extra is defined %} {{ app.extra | safe }}{% endif -%}
+            </p>
+{%- if app.text is defined %}
+            <p>{{ app.text }}</p>
+{%- elif repo and repo.description %}
+            <p>{{ repo.description }}</p>
+{%- endif %}
+{%- if repo %}
+            <p data-variant="note">
+              {%- if repo.languages %}{{ repo.languages | join(sep=", ") }}. {% endif %}
+              {%- if repo.licence %}{{ repo.licence }} licence. {% endif %}
+              {{- repo.commits }} commit{{ repo.commits | pluralize }}, last on <time datetime="{{ repo.changed }}">{{ repo.changed | date(format="%-d %B %Y") }}</time>.
+              {%- if repo.issues %} <a href="{{ repo.url }}/issues">{{ repo.issues }} open issue{{ repo.issues | pluralize }}</a>.{% endif -%}
+            </p>
+  {%- if repo.changes %}
+            <details data-variant="plain">
+              <summary>Latest changes</summary>
+              <ul>
+    {%- for change in repo.changes %}
+                <li><a href="{{ change.url }}">{{ change.text }}</a></li>
+    {%- endfor %}
+              </ul>
+            </details>
+  {%- endif %}
+{%- endif %}
+          </div>
+{%- if app.pictures is defined %}
+          <ul role="list" aria-label="Pictures of {{ app.name }}" tabindex="0">
+  {%- for picture in app.pictures %}
+    {%- if picture.drawing is defined %}
+            <li><pre><code>{{ picture.drawing }}</code></pre></li>
+    {%- else %}
+            <li><picture>{% if picture.dark is defined %}<source srcset="{{ picture.dark }}" media="(prefers-color-scheme: dark)" />{% endif %}<img src="{{ picture.src }}" width="{{ picture.width }}" height="{{ picture.height }}" loading="lazy" alt="{{ picture.alt }}" /></picture></li>
+    {%- endif %}
+  {%- endfor %}
+          </ul>
+{%- endif %}
+        </article>

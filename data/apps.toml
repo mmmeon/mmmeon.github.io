@@ -1,0 +1,190 @@
+# The index, in order. A public repo that isn't here is added after these, from GitHub alone.
+# repo: its name on GitHub; without one the app shows as not released yet.
+# text: leave it out to use the GitHub description. extra: more for the note, as HTML.
+
+[[app]]
+name = 'DAM'
+page = 'dam/'
+repo = 'dam'
+needs = 'macOS 13.3 or later'
+text = 'A display and audio manager made for broken MacBooks. Switch AirPlay displays, iPads, resolutions and sound from the Touch Bar, the menu or the keyboard.'
+
+[[app.pictures]]
+src = 'img/dam-light.webp'
+dark = 'img/dam-dark.webp'
+width = 800
+height = 610
+alt = 'A sketch of DAM: a TV with an iPad beside it, a menu of audio outputs and displays, and a Touch Bar with buttons for each'
+
+[[app]]
+name = 'sewr'
+page = 'https://mmmeon.github.io/sewr/'
+repo = 'sewr'
+needs = 'OpenWrt 25.12 or later'
+extra = 'Beta, also on <a href="https://www.npmjs.com/package/@sewr/tui">npm</a>.'
+text = 'A web and terminal client for OpenWrt routers. Its page has the real web interface to try, with made-up data.'
+
+[[app]]
+name = 'pit'
+page = 'pit/'
+repo = 'pit'
+needs = 'Linux'
+text = 'A pinentry for gpg-agent. It asks for your passphrase in a tmux popup, or in place on a terminal, and says which command wants it.'
+
+[[app.pictures]]
+drawing = '''
+┌─ gpg · git commit @ work:2.0 ────────────────────────────────────────┐
+│ Please enter the passphrase to unlock the OpenPGP secret key         │
+│ "User <user@example.org>" · 255-bit EDDSA key, ID 3AA5C34371567BD2   │
+│ created 2024-03-01.                                                  │
+│ Passphrase: [•·•·]                                                   │
+└──────────────────────────────────────────────────────────────────────┘
+[work] 0:zsh- 2:git*'''
+
+[[app]]
+name = 'pud'
+page = 'pud/'
+repo = 'pud'
+needs = 'Linux command line'
+extra = 'Its app, for Android 11 or later, is not released yet.'
+text = 'Starts coding agent sessions on whichever of your machines has room. The app is for answering them when you are away from the keyboard.'
+
+[[app.pictures]]
+src = 'img/pud-light.webp'
+dark = 'img/pud-dark.webp'
+width = 384
+height = 544
+alt = "A drawing of pud's app: an agent asks which database to use, with three answers as buttons"
+
+[[app]]
+name = '5w'
+page = '5w/'
+repo = '5W'
+needs = 'Linux command line'
+text = 'A task queue in a markdown file, for handing work to coding agents or people and landing only what was reviewed. The name is for who, what, when, where and why.'
+
+[[app.pictures]]
+drawing = '''
+# Tasks
+
+## Open
+
+- [ ] #7 Say which line of the menu file is wrong @menu !2
+  The error only says "bad menu". Name the file and the line.
+- [ ] #8 Link the error page to that line @pages !1 needs:#7
+- [ ] #9 Pick the opening hours for January >owner
+
+## Done
+
+- [x] #6 Collect the old menus @menu !1 via:self'''
+
+[[app]]
+name = 'pmt'
+page = 'https://github.com/mmmeon/pmt'
+repo = 'pmt'
+needs = 'Command line, tested on Linux'
+text = 'Writes agent and skill files for Claude Code and other coding agents, from plain markdown prompts and one manifest.'
+
+[[app]]
+name = 'aw-watcher-tmux'
+page = 'https://github.com/mmmeon/awt'
+repo = 'awt'
+needs = 'Linux'
+text = 'An ActivityWatch watcher for tmux. It records what you do in tmux, and leaves out agents, scripts and other people in a shared session.'
+
+[[app]]
+name = 'are,na'
+page = 'andena/'
+needs = 'Android 8 or later, on a phone, a tablet or a TV'
+text = 'An unofficial Are.na client: read channels, connect blocks, and add to them from any app that can share.'
+
+[[app.pictures]]
+src = 'img/arena-split-light.webp'
+dark = 'img/arena-split-dark.webp'
+width = 922
+height = 576
+alt = "A channel's tiles on a tablet, with the open block beside them"
+
+[[app.pictures]]
+src = 'img/arena-channel-light.webp'
+dark = 'img/arena-channel-dark.webp'
+width = 454
+height = 576
+alt = 'A channel on a phone'
+
+[[app]]
+name = 'elo'
+page = 'elo/'
+needs = 'Android 8 or later, and the desktop'
+text = 'An XMPP messaging app, with chats and private groups encrypted with OMEMO.'
+
+[[app.pictures]]
+src = 'img/elo-wide.webp'
+width = 778
+height = 576
+alt = 'The list of chats beside an open chat, with made-up people'
+
+[[app.pictures]]
+src = 'img/elo-chat.webp'
+width = 800
+height = 495
+alt = 'A chat on a phone, in the light theme'
+
+[[app]]
+name = 'ick'
+page = 'ick/'
+needs = 'Android 8 or later, with a window on the desktop'
+text = 'A keyboard for stickers, kaomoji and ASCII art, and a place to sort your sticker collection.'
+
+[[app.pictures]]
+src = 'img/ick-home-light.webp'
+dark = 'img/ick-home-dark.webp'
+width = 632
+height = 576
+alt = 'The collection, with two packs of test stickers'
+
+[[app.pictures]]
+src = 'img/ick-sticker-light.webp'
+dark = 'img/ick-sticker-dark.webp'
+width = 335
+height = 576
+alt = "A sticker's card, with its name, emoji and tags"
+
+[[app]]
+name = 'sub'
+page = 'sub/'
+needs = 'Linux, or a container'
+text = 'A music server you run yourself. It puts your own files and other sources behind any Subsonic player.'
+
+[[app]]
+name = 'sub-android'
+page = 'sub-android/'
+needs = "Android 8 or later, with a version for the Light Phone that hasn't been tried on one"
+text = 'A player for Subsonic music servers.'
+
+[[app.pictures]]
+src = 'img/sub-android-list-light.webp'
+dark = 'img/sub-android-list-dark.webp'
+width = 416
+height = 478
+alt = 'A drawing of the Light Phone version: a list with artists, albums and playlists'
+
+[[app.pictures]]
+src = 'img/sub-android-play-light.webp'
+dark = 'img/sub-android-play-dark.webp'
+width = 416
+height = 478
+alt = 'A drawing of its player: a song, how far it has played, and the songs after it'
+
+[[app]]
+name = 'way'
+page = 'way/'
+needs = 'Linux, with river 0.5.2'
+text = 'A tiling window manager for the river Wayland compositor. Several people can share one screen, and an AI assistant can point at things with a pointer of its own.'
+
+[[app.pictures]]
+src = 'img/way-light.webp'
+dark = 'img/way-dark.webp'
+width = 768
+height = 432
+alt = 'A sketch of a layout: one window in the middle, with others stacked on both sides'

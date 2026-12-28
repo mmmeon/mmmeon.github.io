@@ -1,0 +1,28 @@
+{
+  user(login: "mmmeon") {
+    repositories(first: 100, privacy: PUBLIC, isFork: false, isArchived: false, ownerAffiliations: OWNER, orderBy: {field: NAME, direction: ASC}) {
+      nodes {
+        name
+        description
+        url
+        homepageUrl
+        licenseInfo { spdxId }
+        issues(states: OPEN) { totalCount }
+        languages(first: 3, orderBy: {field: SIZE, direction: DESC}) { nodes { name } }
+        releases(first: 50, orderBy: {field: CREATED_AT, direction: DESC}) {
+          nodes { tagName isPrerelease isDraft publishedAt url }
+        }
+        defaultBranchRef {
+          target {
+            ... on Commit {
+              history(first: 100) {
+                totalCount
+                nodes { message committedDate url }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

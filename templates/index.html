@@ -1,0 +1,50 @@
+{%- set github = load_data(path="data/github.json") -%}
+{%- set data = load_data(path="data/apps.toml") -%}
+{%- set apps = data.app -%}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="{{ config.description }}" />
+    <title>{{ config.title }}</title>
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <main id="main">
+      <h1>{{ config.title }}</h1>
+      <p>Apps and tools by <a href="https://mmmeon.com">mmmeon</a>. Some can be installed now, and the rest are on their way. <a href="#changes">Recent changes</a> are at the end.</p>
+      <div class="app-list">
+{%- set_global listed = [] %}
+{%- for app in apps %}
+  {%- set_global found = none %}
+  {%- if app.repo is defined %}
+    {%- for repo in github.repos %}{% if repo.name == app.repo %}{% set_global found = repo %}{% endif %}{% endfor %}
+    {%- if not found %}{{ throw(message="data/apps.toml: no public repo named " ~ app.repo) }}{% endif %}
+    {%- set_global listed = [...listed, app.repo] %}
+  {%- endif %}
+  {%- set repo = found %}
+  {%- include "app.html" %}
+{%- endfor %}
+{%- for repo in github.repos %}
+  {%- if repo.name not in listed %}
+    {%- set app = {"name": repo.name, "page": repo.home} %}
+    {%- include "app.html" %}
+  {%- endif %}
+{%- endfor %}
+      </div>
+      <section aria-labelledby="changes">
+        <h2 id="changes">Recent changes</h2>
+        <table>
+          <thead><tr><th scope="col">Date</th><th scope="col">Project</th><th scope="col">Change</th></tr></thead>
+          <tbody>
+{%- for change in github.changes %}
+            <tr><td><time datetime="{{ change.date }}">{{ change.date | date(format="%-d&nbsp;%b") | safe }}</time></td><td>{{ change.repo }}</td><td><a href="{{ change.url }}">{{ change.text }}</a></td></tr>
+{%- endfor %}
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>

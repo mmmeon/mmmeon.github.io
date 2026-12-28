@@ -1,0 +1,6 @@
+base_url = "https://mmmeon.github.io"
+title = "github/mmmeon"
+description = "Apps and tools by mmmeon, for macOS, Android, Linux and OpenWrt."
+compile_sass = false
+generate_sitemap = false
+generate_robots_txt = false

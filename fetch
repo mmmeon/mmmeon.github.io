@@ -1,0 +1,6 @@
+#!/bin/sh
+# Saves what the site shows from GitHub to data/github.json. Needs gh, logged in.
+set -eu
+cd "$(dirname "$0")/data"
+gh api graphql -F query=@github.graphql --jq "$(cat github.jq)" > github.json.new
+mv github.json.new github.json
