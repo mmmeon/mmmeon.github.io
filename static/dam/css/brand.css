@@ -12,6 +12,12 @@
    follow. A component that sets the same property itself still wins. They
    apply under every theme. */
 @layer brand {
-  /* A shortcut stays in one piece in a narrow table. */
-  kbd { white-space: nowrap; }
+  /* A shortcut stays in one piece in a narrow table. The fonts after the sans
+     are for ⌃⌥⌘ where it has none: Linux would otherwise take them from a
+     monospace font, small and run together. */
+  kbd {
+    font-family: var(--font-sans), Inter, "DejaVu Sans", "Segoe UI Symbol", "Noto Sans Symbols";
+    font-weight: var(--weight-normal);
+    white-space: nowrap;
+  }
 }
