@@ -16,6 +16,12 @@ width = 800
 height = 610
 alt = 'A sketch of DAM: a TV with an iPad beside it, a menu of audio outputs and displays, and a Touch Bar with buttons for each'
 
+[[app.pictures]]
+src = 'img/dam-menu.webp'
+width = 260
+height = 657
+alt = "DAM's menu, with audio outputs and displays"
+
 [[app]]
 name = 'sewr'
 page = 'https://mmmeon.github.io/sewr/'
