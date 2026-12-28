@@ -1,0 +1,129 @@
+/* Two drawings of a screen: several people's pointers and borders, and the
+   assistant's ring and label. Both are pictures to a screen reader. */
+:where(.way-drawing) {
+  position: relative;
+  display: grid;
+  box-sizing: border-box;
+  padding: var(--space-3);
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  background: var(--color-surface);
+  outline: var(--border-width) solid var(--color-border);
+}
+
+:where(.way-drawing p) {
+  margin: 0;
+}
+
+:where(.way-drawing svg) {
+  position: absolute;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  overflow: visible;
+  fill: var(--color-text);
+  stroke: var(--color-bg);
+  stroke-width: 1.5;
+}
+
+/* Two seats. The colours stand for people here, as they do in way. */
+:where(.way-drawing[data-drawing="seats"]) {
+  grid-template: 5.5rem 5.5rem / 1fr 1fr;
+  gap: var(--space-3);
+}
+
+:where([data-drawing="seats"] > div) {
+  position: relative;
+  padding: var(--space-2);
+  background: var(--color-bg);
+  border: 2px solid var(--color-text);
+}
+
+:where([data-drawing="seats"] > div:first-child) {
+  grid-row: 1 / 3;
+}
+
+:where([data-drawing="seats"] > [data-seat="second"]) {
+  border-color: var(--color-series-2);
+}
+
+:where([data-drawing="seats"] > [data-seat="none"]) {
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+:where([data-drawing="seats"] svg) {
+  inset-block-end: 1.25rem;
+  inset-inline-start: 45%;
+}
+
+:where([data-drawing="seats"] [data-seat="second"] svg) {
+  fill: var(--color-series-2);
+}
+
+:where([data-drawing="seats"] small) {
+  position: absolute;
+  inset-block-end: var(--space-1);
+  inset-inline-start: calc(45% + 1rem);
+}
+
+/* The assistant. */
+:where(.way-drawing[data-drawing="assistant"]) {
+  gap: var(--space-4);
+  padding-block: var(--space-5);
+  justify-items: center;
+}
+
+:where(.way-dialog) {
+  display: grid;
+  gap: var(--space-4);
+  box-sizing: border-box;
+  inline-size: 100%;
+  max-inline-size: 17rem;
+  padding: var(--space-3);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+:where(.way-dialog > div) {
+  display: flex;
+  gap: var(--space-2);
+}
+
+:where(.way-dialog span) {
+  position: relative;
+  padding: var(--space-1) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+}
+
+:where(.way-dialog [data-ring])::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+  inline-size: 3.25rem;
+  aspect-ratio: 1;
+  border: 3px solid var(--way-assistant);
+  border-radius: 50%;
+  translate: -50% -50%;
+}
+
+:where(.way-dialog svg) {
+  inset-block-start: 50%;
+  inset-inline-start: 50%;
+}
+
+/* Dark on any desktop, as ai-mark draws it. */
+:where(.way-dialog [data-ring] small) {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(50% + 2rem);
+  padding: var(--space-1) var(--space-2);
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border-strong);
+  translate: 0 -50%;
+}
+
+/* A key's name stays in one piece. */
+:where(.editorial) th kbd {
+  white-space: nowrap;
+}

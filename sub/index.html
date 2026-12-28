@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="sub is a music server you run yourself. It puts your own files and your accounts at several music services behind any Subsonic player. It isn't released yet." />
+    <title>sub: one music server for several sources</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>sub</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#sources">Sources</a></li>
+          <li><a href="#unofficial">Unofficial</a></li>
+          <li><a href="#fingerprints">Fingerprints</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="../sub-android/">sub-android</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>sub</h1>
+            <p>
+              A music server you run yourself. It puts your own files and the accounts you have at
+              music services in one library, for any player that speaks the Subsonic API.
+            </p>
+            <p>
+              It is built from Rust crates that also work without the server: one for each source,
+              and a few that recognise a recording by its sound.
+            </p>
+            <p>It isn't released yet, so there is nothing to download, and its name may change.</p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>In progress, not released</dd></div>
+            <div><dt>Runs on</dt><dd>Linux, or in a container</dd></div>
+            <div><dt>Speaks</dt><dd>Subsonic API 1.16.1</dd></div>
+            <div><dt>Written in</dt><dd>Rust</dd></div>
+            <div><dt>Licence</dt><dd><a href="#licence">MIT, GPL 3.0 in part</a></dd></div>
+          </dl>
+        </header>
+
+        <hr />
+
+        <figure data-variant="wide">
+          <div class="flow">
+            <div>
+              <p><strong>Where the music is</strong></p>
+              <ul role="list">
+                <li>A folder of files <small>on the server</small></li>
+                <li>Another Subsonic server <small>your sign-in there</small></li>
+                <li>Qobuz <small>your account</small></li>
+                <li>Audius <small>no account</small></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>One search, “harbour”</strong></p>
+              <ul role="list">
+                <li>Harbour Lights <small>Nell Varga, from the folder</small></li>
+                <li>The Old Harbour <small>Tin Orchard, from the other server</small></li>
+                <li>Harbour, Pt. 2 <small>Ostrava Nine, from Qobuz</small></li>
+                <li>harbour (demo) <small>papercrane, from Audius</small></li>
+              </ul>
+            </div>
+            <div>
+              <p><strong>What plays it</strong></p>
+              <ul role="list">
+                <li>Aonsoku <small>on a computer</small></li>
+                <li>Vumi <small>on a computer</small></li>
+                <li>Arpeggi <small>on iOS</small></li>
+                <li><a href="../sub-android/">sub-android</a> <small>on Android</small></li>
+              </ul>
+            </div>
+          </div>
+          <figcaption>
+            A drawing, with made-up songs. sub asks every source at once and answers as one library.
+            One that is slow or fails is left out of that answer.
+          </figcaption>
+        </figure>
+
+        <hr />
+
+        <section aria-labelledby="sources">
+          <h2 id="sources">What each source needs</h2>
+          <p>
+            You choose the sources, and sign in with your own accounts. sub gets what the account
+            may play, and no more: previews, songs outside your subscription and
+            copy-protected streams are refused.
+          </p>
+          <table data-variant="stack">
+            <caption>“Not tried” is built, but hasn't run against the real service.</caption>
+            <thead>
+              <tr><th scope="col">Source</th><th scope="col">Needs</th><th scope="col">What you get</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Your files</th><td data-label="Needs">Nothing</td><td data-label="What you get">The whole library, by its tags.</td></tr>
+              <tr><th scope="row">A Subsonic server</th><td data-label="Needs">A sign-in there</td><td data-label="What you get">The whole library, stars and playlists. Tried with Gonic only.</td></tr>
+              <tr><th scope="row">Bandcamp</th><td data-label="Needs">An account</td><td data-label="What you get">What you bought, through Bandcamp's own Subsonic access. Playing is not tried.</td></tr>
+              <tr><th scope="row">Internet Archive</th><td data-label="Needs">Nothing</td><td data-label="What you get">Audio items as albums, with their licence. Not tried.</td></tr>
+              <tr><th scope="row">Audius</th><td data-label="Needs">Nothing</td><td data-label="What you get">Public tracks, over its official API.</td></tr>
+              <tr><th scope="row">SoundCloud</th><td data-label="Needs">Nothing, or an account</td><td data-label="What you get">Public tracks. With an account, also your likes and playlists, to read.</td></tr>
+              <tr><th scope="row">Qobuz</th><td data-label="Needs">An account, and a subscription to stream</td><td data-label="What you get">The catalogue, favourites and playlists, up to hi-res FLAC.</td></tr>
+              <tr><th scope="row">Spotify</th><td data-label="Needs">An account</td><td data-label="What you get">The catalogue and your library, to read. <a href="#spotify">No sound</a>.</td></tr>
+              <tr><th scope="row">Tidal</th><td data-label="Needs">An account, and app credentials that sub doesn't include</td><td data-label="What you get">The catalogue. Tried with a free account only, so whole songs are not tried.</td></tr>
+            </tbody>
+          </table>
+          <h3 id="spotify">Spotify's songs</h3>
+          <p>
+            sub never asks Spotify for a song's sound. A song you find there plays on the server's
+            own speakers, through Spotify's Soloist player and a Premium account. Or it plays
+            from the same recording at another of your sources, if there is one.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="unofficial">
+          <h2 id="unofficial">Unofficial interfaces</h2>
+          <p>
+            sub reaches Qobuz, SoundCloud, Spotify and Tidal through the interfaces that their own
+            players and apps use, not through official ones.
+          </p>
+          <ul>
+            <li>They can change or stop working at any time.</li>
+            <li>A service may restrict an account that is used with an unofficial player.</li>
+            <li>Each service's terms apply to you, and may not allow such a player. Read them before you connect an account.</li>
+          </ul>
+          <p>
+            sub is meant for personal use, with accounts and subscriptions of your own. It has no
+            connection with any of these services, and none of them endorses it.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="server">
+          <h2 id="server">What the server does</h2>
+          <ul>
+            <li><strong>Seeking.</strong> SoundCloud and Tidal send a song in pieces. sub joins them into one file that a player can seek in.</li>
+            <li><strong>Smaller files.</strong> It converts your own files to Opus or MP3 for a player on a slow connection. Songs from the services are not converted.</li>
+            <li><strong>The same recording.</strong> If a song's own source can't play it, sub looks for that recording at your other sources, by its <abbr title="International Standard Recording Code">ISRC</abbr>.</li>
+            <li><strong>Several people.</strong> Each has a sign-in, with stars, playlists and plays of their own.</li>
+            <li><strong>Plays.</strong> It sends them to ListenBrainz and Last.fm if you connect those, and makes a few playlists from them, such as the songs you had on repeat.</li>
+            <li><strong>Lyrics.</strong> From your files, or from <a href="https://lrclib.net">LRCLIB</a> if you turn that on.</li>
+          </ul>
+          <p>
+            Stars and playlist edits reach Qobuz and other Subsonic servers. The other services are
+            only read, except for playlists at Bandcamp, and a star made there stays in sub.
+          </p>
+          <p>
+            Saving a file is limited to tracks you bought at Qobuz, and to SoundCloud tracks whose
+            uploader allows downloads.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="fingerprints">
+          <h2 id="fingerprints">Fingerprints</h2>
+          <p>
+            Four crates tell what a recording is from its sound. They don't need the server.
+          </p>
+          <table>
+            <thead>
+              <tr><th scope="col">Crate</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>sub-fp-acoustid</code></th><td>Makes Chromaprint fingerprints, compares two whole tracks to find duplicates, and looks a track up at <a href="https://acoustid.org">AcoustID</a>, with a key from there.</td></tr>
+              <tr><th scope="row"><code>sub-fp</code></th><td>Makes Shazam signatures. They match those of <a href="https://github.com/marin-m/SongRec">SongRec</a>, which it is ported from.</td></tr>
+              <tr><th scope="row"><code>sub-fp-shazam</code></th><td>Looks such a signature up at Shazam. This too is an unofficial interface.</td></tr>
+              <tr><th scope="row"><code>sub-fp-index</code></th><td>A prototype that finds sped-up, slowed or pitched tracks, and the songs in a DJ mix. Tried on synthetic examples only.</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="status">
+          <h2 id="status">What works so far</h2>
+          <p>
+            Playing and seeking work with Qobuz and SoundCloud in three players: Aonsoku, Vumi and
+            Arpeggi. Search, albums and the library work with Spotify, and search and
+            playing with Audius.
+          </p>
+          <p>These are the limits:</p>
+          <ul>
+            <li>It is meant for a network you trust. It listens on its own machine only, until you change that, and then speaks plain HTTP.</li>
+            <li>A streaming service can't be browsed whole. You see your favourites and playlists, and search for the rest.</li>
+            <li>SoundCloud refuses likes and playlist edits from sub, so those stay in sub or fail.</li>
+            <li>Small computers such as a Raspberry Pi are untested.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="android">
+          <h2 id="android">On a phone</h2>
+          <p>
+            <a href="../sub-android/">sub-android</a> is a player for Android, with a smaller version for the Light Phone.
+            It works as any Subsonic player does. The Android app can also run sub inside
+            itself, so that there is no server to set up.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="licence">
+          <h2 id="licence">Licence</h2>
+          <p>
+            sub is under the MIT licence, except <code>sub-fp</code> and <code>sub-fp-shazam</code>.
+            Those come from SongRec and are under the GPL 3.0, and the server leaves them out unless
+            you build it with them. The server converts to MP3 with LAME, which is under the LGPL 3.0.
+          </p>
+          <p>
+            The Spotify part takes code from
+            <a href="https://github.com/LargeModGames/spotatui">spotatui</a> and
+            <a href="https://github.com/librespot-org/librespot">librespot</a>, both under the MIT licence.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>sub, by <a href="https://mmmeon.com">mmmeon</a>. See also <a href="../sub-android/">sub-android</a>.</small>
+    </footer>
+  </body>
+</html>

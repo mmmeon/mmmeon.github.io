@@ -1,0 +1,50 @@
+/* The layouts: a small drawing of each, its name and what it does. */
+:where(.way-layouts) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5) var(--space-4);
+  margin-block: var(--space-4) var(--space-6);
+  margin-inline: 0;
+  padding: 0;
+  list-style: none;
+}
+
+:where(.way-layouts > li) {
+  margin: 0;
+}
+
+:where(.way-layouts svg) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  margin-block-end: var(--space-2);
+  background: var(--color-surface);
+  outline: var(--border-width) solid var(--color-border);
+}
+
+:where(.way-layouts rect) {
+  fill: var(--color-bg);
+  stroke: var(--color-border-strong);
+  vector-effect: non-scaling-stroke;
+}
+
+/* The window with focus. */
+:where(.way-layouts rect[data-focus]) {
+  fill: var(--color-text);
+  stroke: var(--color-text);
+}
+
+:where(.way-layouts strong, .way-layouts small) {
+  display: block;
+}
+
+:where(.way-layouts small) {
+  color: var(--color-text-muted);
+}
+
+@container editorial (inline-size >= 40rem) {
+  :where(.way-layouts) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

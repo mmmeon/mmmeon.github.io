@@ -1,0 +1,52 @@
+/* A project's page: its facts in the margin beside the title, and pictures of
+   screens with a hairline, since most of them are as black or white as the
+   page is. */
+/* Wide enough to read a phone's screen in: about its own width. */
+:where(.editorial) {
+  --margin-size: 24rem;
+}
+
+@container editorial (inline-size >= 56em) {
+  .editorial > header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--margin-size);
+    column-gap: var(--space-7);
+    align-items: baseline;
+  }
+
+  .editorial > header > dl {
+    inline-size: 100%;
+    margin-block-start: 0;
+  }
+}
+
+/* Room for a value in one line, on a phone too. */
+:where(.editorial) > header > dl {
+  min-inline-size: min(20rem, 100%);
+}
+
+/* A command's name stays in one piece. */
+:where(.editorial) th code {
+  white-space: nowrap;
+}
+
+:where(.editorial figure > img) {
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--color-border);
+}
+
+/* In the text, a phone's screen keeps a phone's width. */
+:where(.editorial figure[data-variant="margin"] > :is(img, .phone)) {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+}
+
+/* The starter's stacked rows leave a row's own heading as a cell, with a rule
+   as short as its text. Here it is the first line of the row. */
+@container (inline-size < 40rem) {
+  :where(.editorial) table[data-variant="stack"] tbody th {
+    display: block;
+    padding-block: 0;
+    border: 0;
+  }
+}

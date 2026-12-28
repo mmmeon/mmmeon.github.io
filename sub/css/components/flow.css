@@ -1,0 +1,40 @@
+/* A drawing of a search through sub: where the music is, what one search
+   gives, and what plays it. Three columns with hairlines between them, or
+   one under the other where there is no room. */
+:where(.flow) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+  gap: var(--space-5);
+  overflow: hidden;
+}
+
+/* The hairline sits in the gap: beside a column, or above it when stacked.
+   What falls outside the drawing is cut off, so the first has none. */
+:where(.flow > div) {
+  position: relative;
+}
+
+:where(.flow > div)::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--space-5) / -2);
+  border-block-start: var(--border-width) solid var(--color-border);
+  border-inline-start: var(--border-width) solid var(--color-border);
+  pointer-events: none;
+}
+
+:where(.flow ul) {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+:where(.flow li) {
+  margin: 0;
+  padding-block: var(--space-2);
+}
+
+:where(.flow li small) {
+  display: block;
+  color: var(--color-text-muted);
+}

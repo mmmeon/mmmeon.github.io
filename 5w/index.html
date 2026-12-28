@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="5w is a task queue in a markdown file, for handing work to coding agents or people and landing only what was reviewed." />
+    <title>5w: a task queue that lands only what was reviewed</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>5w</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#life">A task's life</a></li>
+          <li><a href="#reviewer">Who reviews</a></li>
+          <li><a href="#queue">The queue</a></li>
+          <li><a href="#agents">Agents</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/mmmeon/5W">GitHub</a></li>
+          <li><a href="../pud/">pud</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>5w</h1>
+            <p>
+              A task queue in a markdown file, for handing work to several coding agents or people at
+              once. Each task is done on a branch in its own git worktree, and only the change that
+              was reviewed lands on the main branch.
+            </p>
+            <p>
+              It is one command line program that works on your git repository. There is no server,
+              no account and no database.
+            </p>
+            <p>
+              <a href="#install" data-variant="button main">Install</a>
+              <a href="https://github.com/mmmeon/5W" data-variant="button">Source code</a>
+            </p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd><a href="https://github.com/mmmeon/5W/releases">Released</a>, early versions</dd></div>
+            <div><dt>Runs on</dt><dd>Linux</dd></div>
+            <div><dt>Needs</dt><dd>git</dd></div>
+            <div><dt>Written in</dt><dd>Rust, with no crates</dd></div>
+            <div><dt>Licence</dt><dd><a href="https://github.com/mmmeon/5W/blob/main/LICENSE">MIT</a></dd></div>
+          </dl>
+        </header>
+
+        <figure data-variant="wide">
+          <pre data-wrap><code># Tasks
+
+## Open
+
+- [ ] #7 Say which line of the menu file is wrong @menu !2
+  The error only says "bad menu". Name the file and the line.
+- [ ] #8 Link the error page to that line @pages !1 needs:#7
+- [ ] #9 Pick the opening hours for January >owner
+
+## Done
+
+- [x] #6 Collect the old menus @menu !1 via:self</code></pre>
+          <figcaption>
+            The queue of a made-up café's website: <code>TASKS.md</code>, in the repository beside the
+            code. #8 waits for #7, and #9 is a decision that only the owner can make.
+          </figcaption>
+        </figure>
+
+        <hr />
+
+        <section aria-labelledby="life">
+          <h2 id="life">A task's life</h2>
+          <p>
+            Below, task #7 goes from an idea to the main branch. It is sent back once on the way. The
+            tasks, names and commits are made up. The commands, and the form of what they print, are 5w's.
+          </p>
+          <table>
+            <thead>
+              <tr><th scope="col">Step</th><th scope="col">Who</th><th scope="col">Command</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><a href="#written">Written</a></th><td>You</td><td><code>5w add</code></td></tr>
+              <tr><th scope="row"><a href="#handed">Handed over</a></th><td>You</td><td><code>5w delegate</code></td></tr>
+              <tr><th scope="row"><a href="#worked">Worked on</a></th><td>Worker</td><td><code>5w wt new</code></td></tr>
+              <tr><th scope="row"><a href="#submitted">Submitted</a></th><td>Worker</td><td><code>5w submit</code></td></tr>
+              <tr><th scope="row"><a href="#sent-back">Reviewed, and sent back</a></th><td>Reviewer</td><td><code>5w reject</code></td></tr>
+              <tr><th scope="row"><a href="#shipped">Reviewed again, and shipped</a></th><td>Reviewer</td><td><code>5w ship</code></td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="written">
+          <h2 id="written">Written</h2>
+          <div class="stands" data-variant="margin">
+            <p>#7 now</p>
+            <dl data-variant="pairs">
+              <div><dt>In TASKS.md</dt><dd><code>[ ]</code> open</dd></div>
+              <div><dt>Branch</dt><dd>None</dd></div>
+              <div><dt>Review</dt><dd>None</dd></div>
+            </dl>
+          </div>
+          <p>
+            A task is a line in the file, with any detail indented below it. <code>5w add</code> gives it the next
+            number, and commits that line to the main branch by itself.
+          </p>
+          <pre tabindex="0"><code>$ 5w add "Say which line of the menu file is wrong" area:menu level:2 \
+    --body 'The error only says "bad menu". Name the file and the line.'
+  added #7</code></pre>
+          <p>
+            The level, 1 to 4, says how much there is to decide, not how much there is to type. It is
+            there to help you pick who, or which model, should do the task.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="handed">
+          <h2 id="handed">Handed over</h2>
+          <p>
+            <code>5w ready</code> lists what can be started. <code>5w delegate</code> prints a brief for one task,
+            which you give to an agent as its prompt, or to a person.
+          </p>
+          <figure>
+            <pre tabindex="0"><code>$ 5w delegate 7
+#7 !2 @menu &gt;agent  Say which line of the menu file is wrong
+  The error only says "bad menu". Name the file and the line.
+docs: menu/README.md
+tier: standard implementation — a mid model
+…
+steps:
+  5w wt new menu/task-7
+  cd "$(5w wt path menu/task-7)"
+  work, commit, then: 5w submit 7 menu/task-7
+rules: do not ship or close it. …</code></pre>
+            <figcaption>The brief, shortened where it says “…”.</figcaption>
+          </figure>
+          <p>
+            Handing a task over changes nothing in the queue. There is no command to claim one, so let
+            one person or session give out the work.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="worked">
+          <h2 id="worked">Worked on</h2>
+          <div class="stands" data-variant="margin">
+            <p>#7 now</p>
+            <dl data-variant="pairs">
+              <div><dt>In TASKS.md</dt><dd><code>[ ]</code> open</dd></div>
+              <div><dt>Branch</dt><dd>menu/task-7</dd></div>
+              <div><dt>Review</dt><dd>None</dd></div>
+            </dl>
+          </div>
+          <p>
+            The worker makes a branch with a worktree: a second checkout, in a folder beside the
+            repository. Several workers can edit at once without touching each other's files, or yours.
+          </p>
+          <pre tabindex="0"><code>$ 5w wt new menu/task-7
+
+wt: menu/task-7 (child of main)
+    cd /srv/cafe-wt/menu-task-7</code></pre>
+          <p>
+            Once the branch is there, the task counts as in motion. <code>5w status</code> sorts the queue by who
+            each task waits for:
+          </p>
+          <pre tabindex="0"><code>$ 5w status
+NEEDS YOU 1
+  #9             Pick the opening hours for January &gt;owner
+IN MOTION 1
+  #7   @menu     Say which line of the menu file is wrong +body
+    menu/task-7 · 2 ahead, not merged · last commit 4m ago
+1 blocked: #8</code></pre>
+          <p>It reads this from git, so it can't tell whether the worker is still busy, only how old the last commit is.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="submitted">
+          <h2 id="submitted">Submitted</h2>
+          <div class="stands" data-variant="margin">
+            <p>#7 now</p>
+            <dl data-variant="pairs">
+              <div><dt>In TASKS.md</dt><dd><code>[ ]</code> open</dd></div>
+              <div><dt>Branch</dt><dd>menu/task-7</dd></div>
+              <div><dt>Review</dt><dd>Submitted at 4be1c07a92d3</dd></div>
+            </dl>
+          </div>
+          <p>The worker hands the task back and stops. 5w notes the exact commit.</p>
+          <pre tabindex="0"><code>$ 5w submit 7 --agent worker-2
+  #7 submitted — menu/task-7 at 4be1c07a92d3 · agent:worker-2</code></pre>
+          <p>
+            <code>TASKS.md</code> stays as it was. While a task is in review, its state is kept in git under
+            <code>refs/5w/review/7</code>, so the back and forth adds no commits to the main branch. To share a
+            review, you push that ref along with the branch.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="sent-back">
+          <h2 id="sent-back">Reviewed, and sent back</h2>
+          <div class="stands" data-variant="margin">
+            <p>#7 now</p>
+            <dl data-variant="pairs">
+              <div><dt>In TASKS.md</dt><dd><code>[ ]</code> open</dd></div>
+              <div><dt>Branch</dt><dd>menu/task-7</dd></div>
+              <div><dt>Review</dt><dd>Sent back, with a reason</dd></div>
+            </dl>
+          </div>
+          <p>
+            <code>5w review</code> lists what is waiting, with the command that shows each change and a checklist
+            that you can write yourself.
+          </p>
+          <pre tabindex="0"><code>$ 5w review
+  #7   @menu     Say which line of the menu file is wrong [menu/task-7] +body
+    2 files changed, 31 insertions(+), 4 deletions(-) · git diff main...menu/task-7 · agent:worker-2
+→ 5w ship menu/task-7
+checklist:
+  1. The diff does what the task says, and nothing it does not
+  2. Tests were run, and their output is in the report
+  3. Anything the change disproves is retracted where it was claimed
+
+$ 5w reject 7 "It counts lines from 0. Editors count from 1."
+  #7 sent back</code></pre>
+          <p>A rejection needs a reason. The next brief for the task has it near the top:</p>
+          <pre data-wrap><code>REWORK (last attempt sent back): It counts lines from 0. Editors count from 1.</code></pre>
+          <p>The worker goes on in the same worktree, commits the fix, and submits again.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="shipped">
+          <h2 id="shipped">Reviewed again, and shipped</h2>
+          <div class="stands" data-variant="margin">
+            <p>#7 now</p>
+            <dl data-variant="pairs">
+              <div><dt>In TASKS.md</dt><dd><code>[x]</code> done</dd></div>
+              <div><dt>Branch</dt><dd>Landed and deleted</dd></div>
+              <div><dt>Review</dt><dd>Over, kept as a log</dd></div>
+            </dl>
+          </div>
+          <p>This time it is good. One command lands it, closes the task and removes the worktree and branch.</p>
+          <figure>
+            <pre tabindex="0"><code>$ 5w ship menu/task-7
+ship: closing #7 as submitted at c20f9a5be817
+ship: squashed into 8d3e6f01b2a4
+  #7 accepted at c20f9a5be817 — closed in the landing
+wt: removed /srv/cafe-wt/menu-task-7 (branch menu/task-7 kept)
+
+ship: menu/task-7 is on main (51d7c3e8f046..8d3e6f01b2a4)</code></pre>
+            <figcaption>“Kept” is only for a moment: the branch is deleted right after its worktree.</figcaption>
+          </figure>
+          <p>
+            The branch lands as one commit, which also closes the task, and main is fast-forwarded to
+            it. With <code>--ff</code> the branch's own commits land instead. To accept now and ship later, there is
+            <code>5w accept</code>.
+          </p>
+          <figure>
+            <pre data-wrap><code>- [x] #7 Say which line of the menu file is wrong @menu !2 via:review submitted:c20f9a5be817… branch:menu/task-7 reviewed:c20f9a5be817…
+  The error only says "bad menu". Name the file and the line.</code></pre>
+            <figcaption>The task under “Done”. In the file, the commit names are written in full.</figcaption>
+          </figure>
+          <h3>If the branch had changed</h3>
+          <p>
+            Had the worker added a commit after submitting, 5w would have refused, and said what to
+            read first. A clean rebase of the same change still passes.
+          </p>
+          <pre data-wrap><code>5w: menu/task-7 gained commits after #7 was submitted at c20f9a5be817 (`git log c20f9a5be817…..menu/task-7`); once read, `5w accept 7 --at menu/task-7`, then ship</code></pre>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="reviewer">
+          <h2 id="reviewer">Who reviews</h2>
+          <p>
+            Someone other than the author. The rules that <code>5w init</code> puts in your repository say never
+            to accept or ship your own work, and each brief says to submit and stop. But 5w doesn't
+            check who does it: whoever runs <code>5w ship</code> counts as the reviewer. What it does check is that
+            the change is the one that was submitted.
+          </p>
+          <p>
+            It checks only what goes through it. You can still commit to the main branch with git,
+            <code>--force</code> skips the review, and a branch that no task names ships with a warning, unless you
+            set <code>require_task</code>. A hook on your git server can refuse a push of code that wasn't reviewed.
+          </p>
+          <p>
+            There is a stricter way, for letting agents land work without you. You grant it per
+            repository, in a file that only root can write. Then <code>5w accept --by-rule</code> lands a task if
+            another session than the author's has reviewed it, and if a check you name, such as your tests, passes on the merged result.
+          </p>
+          <ul>
+            <li>It relies on the agents running in a sandbox that can't write 5w's records. Without one it stops mistakes, but not a forgery.</li>
+            <li>An agent could still ask another session to vouch for it.</li>
+            <li>It lands on your local main branch. 5w never pushes.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="queue">
+          <h2 id="queue">More about the queue</h2>
+          <ul>
+            <li><strong>Order.</strong> <code>needs:#7</code> keeps a task off the ready list until #7 is done.</li>
+            <li><strong>Stacks.</strong> <code>5w wt new pages/task-8 --from menu/task-7</code> starts a branch on top of one that hasn't landed. The bottom one ships first.</li>
+            <li><strong>Lanes.</strong> A task can be for an agent, for someone with access to a machine or an account, for a person to do by hand, or for the owner to decide. <code>5w delegate</code> refuses the last two.</li>
+            <li><strong>Questions.</strong> A worker who is stuck on a decision can file it for you with <code>5w ask</code>.</li>
+            <li><strong>By hand.</strong> The file's rules are written down in <code>PROTOCOL.md</code>, so you can edit it without 5w. <code>5w lint</code> checks such edits, also as a pre-commit hook.</li>
+            <li><strong>Servers.</strong> <code>5w ci</code> makes the same checks in CI or in a git server's hook.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="agents">
+          <h2 id="agents">With coding agents</h2>
+          <p>
+            5w is made for work done by coding agents, and is used that way. It doesn't start them or
+            talk to them. An agent needs only a shell to run <code>5w</code> in, and when 5w refuses something, the
+            message says what to do instead. Output is shorter when it isn't going to a terminal.
+          </p>
+          <p>
+            <a href="../pud/">pud</a> does the starting: it opens agent sessions on whichever of your machines has
+            room. With <code>pud start --task 7</code>, the session's first prompt is the brief from
+            <code>5w delegate 7</code>. <small>Built, but not tried yet.</small> Each works without the other.
+          </p>
+          <p>5w is not made or endorsed by any company that makes agents or models.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="install">
+          <h2 id="install">Install</h2>
+          <p>
+            <a href="https://github.com/mmmeon/5W/releases">The releases</a> have a program for Linux on x86-64 and on
+            ARM, with signed checksums. Or build it with Rust:
+          </p>
+          <pre tabindex="0"><code>cargo install --git https://github.com/mmmeon/5W</code></pre>
+          <p>Then set it up in a repository. This writes the queue, its rules and the settings, and commits them:</p>
+          <pre tabindex="0"><code>cd your-repo
+5w init</code></pre>
+          <p><a href="https://github.com/mmmeon/5W/blob/main/docs/manual.md">The manual</a> has every command, and the limits of what 5w guarantees.</p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>5w, by <a href="https://mmmeon.com">mmmeon</a>. See also <a href="../pud/">pud</a>.</small>
+    </footer>
+  </body>
+</html>

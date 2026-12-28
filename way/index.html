@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="way is a tiling window manager for the river Wayland compositor, written in Rust. Several people can use one screen at once, and an AI assistant can point at things with a pointer of its own. It isn't released yet." />
+    <title>way: a window manager for river</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script defer src="layouts.js"></script>
+    <script defer src="demo.js"></script>
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>way</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#layouts">Layouts</a></li>
+          <li><a href="#keys">Keys</a></li>
+          <li><a href="#seats">Seats</a></li>
+          <li><a href="#assistant">Assistant</a></li>
+          <li><a href="#needs">Needs</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>way</h1>
+            <p>
+              A window manager for Linux. It places your windows side by side so that they fill the
+              screen, and you move between them with the keyboard.
+            </p>
+            <p>
+              Two things are built on it: several people can work on one screen at once, each with a
+              pointer of their own, and an AI assistant can show you where something is with a pointer
+              of its own.
+            </p>
+            <p>It isn't released yet, so there is nothing to download.</p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>In use, not released</dd></div>
+            <div><dt>Runs on</dt><dd>Linux, with Wayland</dd></div>
+            <div><dt>Needs</dt><dd><a href="#needs">river 0.5.2</a></dd></div>
+            <div><dt>Written in</dt><dd>Rust</dd></div>
+            <div><dt>Licence</dt><dd><a href="#licence">0BSD</a></dd></div>
+          </dl>
+        </header>
+
+        <figure data-variant="wide">
+          <div class="way-sketch" role="group" aria-label="A sketch of way">
+            <div>
+              <div>
+                <ol class="way-screen" role="list" aria-label="Windows">
+                  <li data-tag="1" style="left: 0.625%; top: 1.1111%; width: 49.125%; height: 48.4444%"><button type="button" disabled aria-current="true"><strong>Editor</strong><span>todo.md: water the plants</span></button></li>
+                  <li data-tag="1" style="left: 0.625%; top: 50.6667%; width: 49.125%; height: 48.2222%"><button type="button" disabled><strong>Terminal</strong><span>$ cargo build</span></button></li>
+                  <li data-tag="1" style="left: 50.375%; top: 1.1111%; width: 49%; height: 48.4444%"><button type="button" disabled><strong>Browser</strong><span>How to prune a fig tree</span></button></li>
+                  <li data-tag="1" style="left: 50.375%; top: 50.6667%; width: 49%; height: 48.2222%"><button type="button" disabled><strong>Notes</strong><span>milk, bread, light bulbs</span></button></li>
+                  <li data-tag="2" hidden><button type="button" disabled><strong>Chat</strong><span>Sam: see you at eight</span></button></li>
+                  <li data-tag="2" hidden><button type="button" disabled><strong>Weather</strong><span>Rain until four</span></button></li>
+                </ol>
+                <output>Tag ! fair. Editor has focus</output>
+              </div>
+              <div>
+                <p id="way-super">Hold <kbd>Super</kbd> and press</p>
+                <div class="way-keys" role="group" aria-labelledby="way-super">
+                  <button type="button" value="layout-next" disabled><span>Next layout</span> <kbd>Space</kbd></button>
+                  <button type="button" value="layout-prev" aria-label="Previous layout, Shift+Space" disabled><span>Previous</span> <kbd>Shift+Space</kbd></button>
+                  <button type="button" value="focus-next" disabled><span>Focus next</span> <kbd>J</kbd></button>
+                  <button type="button" value="focus-prev" aria-label="Previous window, K" disabled><span>Previous</span> <kbd>K</kbd></button>
+                  <button type="button" value="swap-next" disabled><span>Swap with next</span> <kbd>Shift+J</kbd></button>
+                  <button type="button" value="swap-prev" aria-label="Previous, swap, Shift+K" disabled><span>Previous</span> <kbd>Shift+K</kbd></button>
+                  <button type="button" value="wider" disabled><span>Wider</span> <kbd>L</kbd></button>
+                  <button type="button" value="narrower" disabled><span>Narrower</span> <kbd>H</kbd></button>
+                  <button type="button" value="more-main" disabled><span>More main</span> <kbd>Shift+H</kbd></button>
+                  <button type="button" value="fewer-main" aria-label="Fewer main windows, Shift+L" disabled><span>Fewer</span> <kbd>Shift+L</kbd></button>
+                  <button type="button" value="terminal" disabled><span>Open a window</span> <kbd>Return</kbd></button>
+                  <button type="button" value="close" disabled><span>Close it</span> <kbd>Shift+C</kbd></button>
+                  <button type="button" value="view-1" disabled><span>Tag !</span> <kbd>1</kbd></button>
+                  <button type="button" value="view-2" disabled><span>Tag @</span> <kbd>2</kbd></button>
+                  <button type="button" value="toggle-2" disabled><span>Add tag @</span> <kbd>Ctrl+2</kbd></button>
+                  <button type="button" value="boost" disabled><span>Boost</span> <kbd>B</kbd></button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <figcaption>
+            A sketch with made-up windows, laid out by the same rules as way. Press the buttons, or
+            choose a window to focus it. Your own keyboard shortcuts are left alone.
+          </figcaption>
+        </figure>
+        <noscript><p>The sketch's buttons need JavaScript. The rest of the page doesn't.</p></noscript>
+
+        <hr />
+
+        <section aria-labelledby="layouts">
+          <h2 id="layouts">Layouts</h2>
+          <p>
+            A layout is a rule for where windows go. <kbd>Super+Space</kbd> steps through these eight.
+            Each drawing has five windows, and the filled one has focus.
+          </p>
+          <ul class="way-layouts" role="list" data-variant="wide">
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="927" height="327" /><rect x="18" y="376" width="927" height="328" /><rect x="18" y="735" width="927" height="327" data-focus /><rect x="976" y="18" width="926" height="507" /><rect x="976" y="556" width="926" height="506" /></svg><strong>fair</strong><small>A grid, as even as it can be. The default.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="1884" height="17" /><rect x="18" y="66" width="1884" height="17" /><rect x="18" y="114" width="1884" height="852" data-focus /><rect x="18" y="997" width="1884" height="17" /><rect x="18" y="1045" width="1884" height="17" /></svg><strong>accordion</strong><small>One open window, the others folded to strips.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="497" y="18" width="926" height="1044" /><rect x="1454" y="18" width="448" height="507" /><rect x="18" y="18" width="448" height="507" data-focus /><rect x="1454" y="556" width="448" height="506" /><rect x="18" y="556" width="448" height="506" /></svg><strong>centered</strong><small>The main window in the middle, the rest at its sides.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="556" width="1884" height="237" /><rect x="18" y="824" width="1884" height="238" /><rect x="18" y="18" width="1884" height="238" /><rect x="18" y="287" width="1884" height="238" /><rect x="299" y="176" width="1323" height="729" data-focus /></svg><strong>magnifier</strong><small>The focused window large, in front of the others.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="1405" height="775" /><rect x="138" y="85" width="1405" height="775" /><rect x="377" y="220" width="1405" height="775" /><rect x="497" y="287" width="1405" height="775" /><rect x="257" y="152" width="1405" height="775" data-focus /></svg><strong>deck</strong><small>A stack, each window a little further down.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="17" y="18" width="927" height="1044" /><rect x="975" y="18" width="927" height="1044" data-focus /></svg><strong>scroll-x</strong><small>An endless row that scrolls sideways.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="17" width="1884" height="507" /><rect x="18" y="555" width="1884" height="507" data-focus /></svg><strong>scroll-y</strong><small>The same, scrolling down.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="80" y="90" width="760" height="520" /><rect x="1180" y="60" width="640" height="420" /><rect x="180" y="660" width="560" height="360" /><rect x="1000" y="620" width="820" height="400" /><rect x="560" y="260" width="800" height="520" data-focus /></svg><strong>floating</strong><small>Each window stays where you leave it.</small></li>
+          </ul>
+          <p>Seven more are built in. Add their names to the <code>layouts</code> line in the config to step through them too.</p>
+          <ul class="way-layouts" role="list" data-variant="wide">
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="927" height="1044" data-focus /><rect x="976" y="18" width="926" height="238" /><rect x="976" y="287" width="926" height="238" /><rect x="976" y="556" width="926" height="237" /><rect x="976" y="824" width="926" height="238" /></svg><strong>tile</strong><small>The main window beside a column of the rest.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="927" height="1044" data-focus /><rect x="976" y="18" width="926" height="507" /><rect x="1455" y="556" width="447" height="506" /><rect x="976" y="825" width="448" height="237" /><rect x="976" y="556" width="448" height="238" /></svg><strong>spiral</strong><small>Each takes half of what is left, turning inwards.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="927" height="1044" data-focus /><rect x="976" y="18" width="926" height="507" /><rect x="976" y="556" width="448" height="506" /><rect x="1455" y="556" width="447" height="238" /><rect x="1455" y="825" width="447" height="237" /></svg><strong>dwindle</strong><small>The same, always to the right and down.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="1153" height="1044" data-focus /><rect x="1202" y="18" width="700" height="633" /><rect x="1481" y="682" width="421" height="380" /><rect x="1202" y="839" width="248" height="223" /><rect x="1202" y="682" width="248" height="126" /></svg><strong>golden</strong><small>A spiral cut at the golden ratio.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="927" height="327" data-focus /><rect x="976" y="18" width="926" height="327" /><rect x="18" y="376" width="927" height="328" /><rect x="976" y="376" width="926" height="328" /><rect x="18" y="735" width="1884" height="327" /></svg><strong>grid</strong><small>Rows, with as many columns as fit.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="735" height="507" data-focus /><rect x="18" y="556" width="735" height="506" /><rect x="784" y="18" width="1118" height="328" /><rect x="784" y="377" width="544" height="685" /><rect x="1359" y="377" width="543" height="685" /></svg><strong>equalarea</strong><small>Every window gets the same area.</small></li>
+            <li><svg viewBox="0 0 1920 1080" width="192" height="108" aria-hidden="true"><rect x="18" y="18" width="448" height="507" data-focus /><rect x="976" y="18" width="926" height="507" /><rect x="18" y="556" width="927" height="506" /><rect x="976" y="556" width="926" height="506" /><rect x="497" y="18" width="448" height="507" /></svg><strong>bsp</strong><small>A new window splits the one you are in.</small></li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="tags">
+          <h2 id="tags">Tags, and finding a window again</h2>
+          <p>
+            Windows are on tags, which are like workspaces, except that a window can be on several and you
+            can view several at once. Viewed together, two tags share the screen, each with its own layout.
+            Every display has its own set.
+          </p>
+          <ul>
+            <li><strong>The switcher</strong> shows every window while you hold <kbd>Super</kbd>. Cells don't jump around: a window keeps its place from one time to the next.</li>
+            <li><strong>The sidebar</strong> keeps a window in view beside whatever tag you are on.</li>
+            <li><strong>The scratch terminal</strong> opens over the bottom of any tag at a key, and hides at the same key.</li>
+            <li><strong>Floating windows</strong> work too: drag one out of its place with the pointer, and dialogs float by themselves.</li>
+          </ul>
+          <figure>
+            <img src="img/switcher.webp" width="1040" height="320" loading="lazy" alt="The window switcher over three tiled terminals: four numbered cells, each with an app's name, a window's title and its tag, and the third one outlined" />
+            <figcaption>The switcher, in part of a screenshot from way's own tests.</figcaption>
+          </figure>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="keys">
+          <h2 id="keys">Keys</h2>
+          <p>
+            These are some of the defaults. Super is the Windows key on most keyboards. <kbd>Super+S</kbd> shows the list on the
+            screen.
+          </p>
+          <table>
+            <thead>
+              <tr><th scope="col">Keys</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><kbd>Super+Return</kbd></th><td>Opens a terminal.</td></tr>
+              <tr><th scope="row"><kbd>Super+R</kbd></th><td>Opens the app launcher.</td></tr>
+              <tr><th scope="row"><kbd>Super+J</kbd> <kbd>K</kbd></th><td>Focuses the next or previous window. With Shift, swaps places with it.</td></tr>
+              <tr><th scope="row"><kbd>Super+H</kbd> <kbd>L</kbd></th><td>Makes the main window narrower or wider.</td></tr>
+              <tr><th scope="row"><kbd>Super+Space</kbd></th><td>Goes to the next layout. With Shift, to the previous one.</td></tr>
+              <tr><th scope="row"><kbd>Super+B</kbd></th><td>Gives the focused window more room, in the layouts that can.</td></tr>
+              <tr><th scope="row"><kbd>Super+1</kbd> to <kbd>7</kbd></th><td>Views a tag. With Ctrl, adds it to the view. With Shift, moves the window there.</td></tr>
+              <tr><th scope="row"><kbd>Super+Tab</kbd></th><td>Opens the switcher. Let go to pick.</td></tr>
+              <tr><th scope="row"><kbd>Super+Z</kbd></th><td>Pins the window to the sidebar.</td></tr>
+              <tr><th scope="row"><kbd>Super+`</kbd></th><td>Shows or hides the scratch terminal.</td></tr>
+              <tr><th scope="row"><kbd>Super+F</kbd></th><td>Fills the screen with the window.</td></tr>
+              <tr><th scope="row"><kbd>Super+Shift+C</kbd></th><td>Closes the window.</td></tr>
+            </tbody>
+          </table>
+          <p>
+            Your config is one file with only what you change. way reads it again when you save it, and
+            keeps the last good one if there is a mistake in it. In the file, Super is called Mod4.
+          </p>
+          <pre tabindex="0"><code>gap = 8                        # pixels between windows
+layouts = ["fair", "tile", "bsp"]
+
+[scratch]
+height = 0.5                   # half the screen
+
+[keys]
+"Mod4+x" = { spawn = "firefox", desc = "open the browser" }
+"Mod4+p" = "none"              # turn a default off</code></pre>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="seats">
+          <h2 id="seats">Several people on one screen</h2>
+          <figure data-variant="margin">
+            <div class="way-drawing" data-drawing="seats" role="img" aria-label="A screen with three windows. You have the recipe, with a border and pointer in one colour. Sam has the shopping list at the same time, in another colour. Nobody has the clock.">
+              <div data-seat="default"><p><strong>Recipe</strong></p><p>400 g flour, 2 eggs</p><svg viewBox="0 0 24 24"><path d="M4 2v18l5-5h8z" /></svg><small>You</small></div>
+              <div data-seat="second"><p><strong>Shopping</strong></p><p>eggs, lemons</p><svg viewBox="0 0 24 24"><path d="M4 2v18l5-5h8z" /></svg><small>Sam</small></div>
+              <div data-seat="none"><p><strong>Clock</strong></p><p>18:42</p></div>
+            </div>
+            <figcaption>A drawing. You and Sam each type into your own window.</figcaption>
+          </figure>
+          <p>
+            A seat is one person's place at the computer: a pointer, a keyboard, and the window they are
+            typing in. Most desktops have a single seat. Plug in a second mouse, and it moves the
+            same pointer.
+          </p>
+          <p>
+            way can have more than one, which is called multi-seat. You name a seat in the config and say
+            which keyboard and mouse belong to it. That person then has their own pointer, their own
+            focused window and a border colour that shows which one it is.
+          </p>
+          <pre tabindex="0"><code>[seats.second]
+devices = ["^Logitech K120", "^USB Optical Mouse"]
+terminal = "foot"
+border = "#ff8700"
+role = "owner"</code></pre>
+          <h3>When two people want the same window</h3>
+          <ul>
+            <li><strong>Both can focus it.</strong> The border is in one person's colour, and a small square shows the other's.</li>
+            <li><strong>The first to drag it has it</strong> until they let go.</li>
+            <li><strong>Closing a window that someone else is using</strong> is stopped, and a prompt says who tried. A second press within three seconds goes through.</li>
+            <li><strong>Hold a window</strong> with <kbd>Super+Ctrl+B</kbd>, and nobody else can focus, move or close it.</li>
+            <li><strong>Seats have ranks.</strong> Someone of a higher rank is never stopped, and someone of a lower one can't press twice to get past you. The owner's is above a remote guest's, and the assistant's is below both.</li>
+          </ul>
+          <figure>
+            <img src="img/prompt.webp" width="600" height="160" loading="lazy" alt="A prompt over a terminal, with a bar in the other person's colour: seat second wants to close foot. You are using it, so they were stopped. It goes through if they press again within 3 s." />
+            <figcaption>
+              What you see when someone tries to close your window, in part of a screenshot from way's own
+              tests. The colour is the other person's.
+            </figcaption>
+          </figure>
+          <h3>What to expect</h3>
+          <p>
+            This part is experimental. The rules are tested with virtual keyboards and pointers, but two
+            people at real ones haven't tried them all yet.
+          </p>
+          <p>
+            Apps have to know about seats too. In our tests the terminal
+            <a href="https://codeberg.org/dnkl/foot">foot</a> worked, and a GTK 4 dialog did if the seat
+            was there before it opened. <a href="https://wezterm.org">WezTerm</a> took keys from the first seat
+            only, and crashed when a seat was added while it ran.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="assistant">
+          <h2 id="assistant">An assistant that points</h2>
+          <figure data-variant="margin">
+            <div class="way-drawing" data-drawing="assistant" role="img" aria-label="A dialog asks whether to save changes to a recipe. A pink ring and a pointer are on its Save button, with the label Save beside it.">
+              <div class="way-dialog">
+                <p><strong>Save changes to “Recipe”?</strong></p>
+                <div><span>Discard</span><span>Cancel</span><span data-ring>Save<svg viewBox="0 0 24 24"><path d="M4 2v18l5-5h8z" /></svg><small data-theme="dark">Save</small></span></div>
+              </div>
+            </div>
+            <figcaption>A drawing of an answer to “which button keeps my changes?”</figcaption>
+          </figure>
+          <p>
+            The assistant is a seat as well, so it never takes your pointer. Press a key, ask where something is, and it
+            moves its own pointer there and draws a ring around the place, with a label. The ring goes when you move on.
+          </p>
+          <p>The answers come from <a href="https://claude.com">Claude</a>, made by Anthropic.</p>
+          <table>
+            <thead>
+              <tr><th scope="col">Keys</th><th scope="col">What you get</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><kbd>Super+Ctrl+A</kbd></th><td>Asks where something is.</td></tr>
+              <tr><th scope="row"><kbd>Super+Ctrl+W</kbd></th><td>Explains what is under your pointer, on a card.</td></tr>
+              <tr><th scope="row"><kbd>Super+Ctrl+G</kbd></th><td>Asks how to do something, and gets up to five steps on a card.</td></tr>
+              <tr><th scope="row"><kbd>Super+Ctrl+F</kbd></th><td>Shows where the current step is done.</td></tr>
+              <tr><th scope="row"><kbd>Super+Ctrl+.</kbd></th><td>Goes to the next step.</td></tr>
+            </tbody>
+          </table>
+
+          <h3>What it can't do</h3>
+          <ul>
+            <li><strong>Click or type.</strong> It points and explains, and you do the rest. The config for its seat turns its keys and clicks off as well.</li>
+            <li><strong>Look by itself.</strong> It gets a picture of the screen when you ask it something, and at no other time.</li>
+            <li><strong>Reach your files or your desktop.</strong> Claude runs in a sandbox with no tools. It is handed a picture and a question, and gives back text.</li>
+          </ul>
+
+          <h3>What it does see</h3>
+          <ul>
+            <li><strong>The whole screen,</strong> on every display. The picture goes to Anthropic with your question. For a question about a place, so do the names of your open windows and where your pointer is.</li>
+            <li><strong>Private windows, sometimes.</strong> You can mark a window as private with <kbd>Super+Ctrl+P</kbd>. Its name is then left out, and way hides it while the screen is captured. But that can come a moment late, so the picture may still show it. Close anything secret before you ask.</li>
+          </ul>
+          <p>
+            The pictures aren't kept. Your questions, the window names and the answers are, in a log on your computer.
+          </p>
+
+          <h3>When it isn't sure</h3>
+          <p>
+            Asked where something is, it puts the question to Claude four times and compares the answers. If they
+            agree, you get the ring. If they are near each other, you get a soft patch labelled “not sure”, and if
+            there are two or three likely places, each gets a number. If they are all over the screen, it points at nothing.
+          </p>
+          <p>It can still be wrong, and text on the screen could mislead it.</p>
+
+          <h3>Turning it on</h3>
+          <p>
+            This part is experimental too, and the step-by-step help has only been tested with a stand-in
+            for Claude. The assistant's seat isn't in the default config. You add it, and give Claude a login
+            of its own:
+          </p>
+          <pre tabindex="0"><code>[seats.ai]
+devices = []
+keys = false
+clicks = false
+role = "ai"</code></pre>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="needs">
+          <h2 id="needs">What it needs</h2>
+          <p>
+            way is one half of a desktop. The other half is
+            <a href="https://codeberg.org/river/river">river</a>, a Wayland compositor by Isaac Freund and
+            contributors. river draws the screen and reads the keyboards and mice, and leaves it to a separate
+            program to decide where windows go. way is such a program.
+          </p>
+          <ul>
+            <li><strong>river 0.5.2.</strong></li>
+            <li><strong>To build it:</strong> a recent Rust.</li>
+            <li><strong>For the rest of the desktop:</strong> the default config starts <a href="https://github.com/Alexays/Waybar">Waybar</a>, mako and swaybg, opens fuzzel as the launcher, and locks with swayidle and waylock. You can swap them for others.</li>
+            <li><strong>For the assistant:</strong> the Claude Code command line tool with an account, <a href="https://github.com/containers/bubblewrap">bubblewrap</a>, Python, grim, jq and fuzzel.</li>
+          </ul>
+          <h3>Not there yet</h3>
+          <ul>
+            <li>The switcher has names, but no pictures of the windows.</li>
+            <li>There is no overview of all tags.</li>
+            <li>Restarting way keeps your windows, tags and layouts, but forgets which window had focus and the arrangement in scroll-x, scroll-y and bsp.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="licence">
+          <h2 id="licence">Licence and credits</h2>
+          <p>
+            way is under the 0BSD licence, which lets you use it for anything.
+          </p>
+          <p>
+            Its keys and most of its layouts began in a setup for <a href="https://awesomewm.org">awesome</a>, an X11
+            window manager. The scrolling layouts follow <a href="https://github.com/YaLTeR/niri">niri</a> and
+            <a href="https://github.com/paperwm/PaperWM">PaperWM</a>, and centered, deck and equalarea are
+            rewritten from <a href="https://github.com/BlingCorp/bling">bling</a>, which is under the MIT licence.
+          </p>
+          <p>None of these projects, nor river or Anthropic, made way or endorses it.</p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>way, by <a href="https://mmmeon.com">mmmeon</a>.</small>
+    </footer>
+  </body>
+</html>

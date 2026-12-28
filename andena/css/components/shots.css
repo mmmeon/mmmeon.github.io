@@ -1,0 +1,84 @@
+/* Screenshots of the app, and the choice of a colour scheme made of four of
+   them. The app's background is the page's, so a hairline marks the edge. */
+:where(.shot) {
+  border: var(--border-width) solid var(--color-border);
+}
+
+/* A wide shot starts below a margin figure that is still running, rather than
+   shrinking to the text's width beside it. */
+:where(.shot-clear) {
+  clear: inline-end;
+}
+
+/* The facts sit in the margin beside the title, and under it where there is
+   no margin (the starter's project template). */
+@container editorial (inline-size >= 56em) {
+  :where(.editorial > header) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--margin-size);
+    column-gap: var(--space-7);
+    align-items: baseline;
+  }
+
+  .editorial > header > dl {
+    margin-block-start: 0;
+  }
+}
+
+/* What a channel's colour means: status squares, so no bullets. */
+:where(.channel-kinds) {
+  display: grid;
+  gap: var(--space-2);
+  padding: 0;
+  list-style: none;
+}
+
+/* One radio per scheme, its screenshot in the label. No script: the theme
+   reads which one is checked. Choosing changes colours only, never a size. */
+:where(.schemes) {
+  container: schemes / inline-size;
+  min-inline-size: 0;
+  border: 0;
+  padding: 0;
+}
+
+:where(.schemes > div) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gutter);
+  margin-block-start: var(--space-3);
+}
+
+@container schemes (inline-size >= 40rem) {
+  :where(.schemes > div) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+:where(.schemes label) {
+  cursor: pointer;
+}
+
+/* The picture on its own row, the radio and the name under it. */
+:where(.schemes > div > label) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+}
+
+:where(.schemes > div img) {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  margin-block-end: var(--space-2);
+}
+
+:where(.schemes label:has(:checked)) > img {
+  border-color: var(--color-text);
+}
+
+@supports not selector(:has(*)) {
+  .schemes input,
+  .schemes > label {
+    display: none;
+  }
+}

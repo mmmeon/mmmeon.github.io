@@ -1,0 +1,49 @@
+/* Tier 3: the brand. ick's own colours, from PanelColors in StickerPanel.kt: warm
+   greys, and blue only where something is typed, which here is the focus ring.
+   The corners are the app's too.
+   These would be a theme file, css/themes/ick.css, but the starter's lint
+   allows colour values in one only inside its own folder. */
+@layer tokens {
+  :root,
+  [data-brand="ick"] {
+    --color-bg-light: oklch(0.985 0.0026 106);
+    --color-bg-dark: oklch(0.225 0.0057 107);
+    --color-bg: light-dark(var(--color-bg-light), var(--color-bg-dark));
+    --color-text-light: oklch(0.19 0.004 107);
+    --color-text-dark: oklch(0.959 0.0079 107);
+    --color-text: light-dark(var(--color-text-light), var(--color-text-dark));
+    --color-text-muted-light: oklch(0.522 0.0123 107);
+    --color-text-muted-dark: oklch(0.697 0.0129 107);
+    --color-text-muted: light-dark(var(--color-text-muted-light), var(--color-text-muted-dark));
+    --color-selected-light: oklch(0.916 0.016 107);
+    --color-selected-dark: oklch(0.346 0.0102 107);
+    --color-selected: light-dark(var(--color-selected-light), var(--color-selected-dark));
+    --color-focus-light: oklch(0.525 0.1657 256);
+    --color-focus-dark: oklch(0.769 0.121 253);
+    --color-focus: light-dark(var(--color-focus-light), var(--color-focus-dark));
+    --radius: 0.875rem;
+  }
+
+  /* Safari before 17.5 has no light-dark(): see the end of tokens.css. */
+  @supports not (color: light-dark(white, black)) {
+    :root,
+    [data-brand="ick"] {
+      --color-bg: var(--color-bg-light);
+      --color-text: var(--color-text-light);
+      --color-text-muted: var(--color-text-muted-light);
+      --color-selected: var(--color-selected-light);
+      --color-focus: var(--color-focus-light);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root,
+      [data-brand="ick"] {
+        --color-bg: var(--color-bg-dark);
+        --color-text: var(--color-text-dark);
+        --color-text-muted: var(--color-text-muted-dark);
+        --color-selected: var(--color-selected-dark);
+        --color-focus: var(--color-focus-dark);
+      }
+    }
+  }
+}

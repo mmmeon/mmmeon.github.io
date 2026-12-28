@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="DAM is a display and audio manager for macOS, made for broken MacBooks. Switch AirPlay displays, iPads, resolutions and sound from the Touch Bar, the menu or the keyboard." />
+    <title>DAM: a display and audio manager for broken MacBooks</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body>
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>DAM</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#try">Try it</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/mmmeon/dam">GitHub</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <h1 class="dam-title">
+        <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="26 26 248 248">
+  <clipPath id="c"><path id="s" d="M112.3 29.3h75.4c23.9 0 35.8 0 46.6 3.6 16.2 5.6 27.2 16.6 32.8 32.8 3.6 10.8 3.6 22.7 3.6 46.6v75.4c0 23.9 0 35.8-3.6 46.6-5.6 16.2-16.6 27.2-32.8 32.8-10.8 3.6-22.7 3.6-46.6 3.6h-75.4c-23.9 0-35.8 0-46.6-3.6-16.2-5.6-27.2-16.6-32.8-32.8-3.6-10.8-3.6-22.7-3.6-46.6v-75.4c0-23.9 0-35.8 3.6-46.6 5.6-16.2 16.6-27.2 32.8-32.8 10.8-3.6 22.7-3.6 46.6-3.6Z"/></clipPath>
+  <use href="#s" fill="var(--color-bg)" stroke="currentColor" stroke-width="6"/>
+  <g clip-path="url(#c)"><g transform="matrix(1.486168 0 0 1.486168 -69.7314 -59.709)" fill="currentColor">
+    <path d="M40.4 60.6h214.9c-4.6 24.7-5.7 56.6-42.5 72.4H82.9C46.1 117.2 45 85.3 40.4 60.6Z"/>
+    <path d="M83.1 165c21 11.8 35.7 35 39.7 81.1h50.1c4-46.1 18.6-69.3 39.6-81.1Z"/>
+    <path d="M82.9 133h130v32h-130Z"/>
+    <path stroke="var(--color-bg)" stroke-width="2" d="M89.9 133v32M95.3 133v32M101.9 133v32M109.7 133v32M118.3 133v32M127.8 133v32M137.7 133v32M147.9 133v32M158 133v32M167.9 133v32M177.4 133v32M186 133v32M193.8 133v32M200.4 133v32M205.8 133v32"/>
+  </g></g>
+</svg>
+        DAM
+      </h1>
+      <p>
+        A display and audio manager for macOS, made for broken MacBooks. It works on the
+        others too.
+      </p>
+      <p>
+        It started with a MacBook whose broken screen was taken off. What is left is a
+        keyboard with a Touch Bar, and that makes a good remote for an AirPlay TV, an iPad,
+        a monitor and whatever is playing the sound.
+      </p>
+      <p>
+        <a href="https://github.com/mmmeon/dam/releases/latest" data-variant="button main">Download</a>
+        <a href="https://github.com/mmmeon/dam" data-variant="button">Source code</a>
+      </p>
+
+      <section aria-labelledby="try">
+        <h2 id="try">Try it</h2>
+        <p>
+          The Touch Bar, the menu and the shortcuts control the same things, and DAM says
+          what it did. This is a sketch of the app with made-up devices: connect the iPad,
+          then arrange it, mirror it or send the sound elsewhere.
+        </p>
+        <noscript><p>The sketch needs JavaScript. The rest of the page doesn't.</p></noscript>
+        <div class="dam-demo" data-variant="bleed" role="group" aria-label="A sketch of DAM">
+          <div class="dam-desk">
+            <div class="dam-screens">
+              <div data-side="right">
+                <p class="dam-screen" data-screen="tv" data-state="on" data-main><strong>Living Room TV</strong> <span>1920 × 1080</span></p>
+                <p class="dam-screen" data-screen="ipad" data-state="off"><strong>iPad</strong> <span>Not connected</span></p>
+              </div>
+            </div>
+            <div class="dam-menu" role="group" aria-label="Menu">
+              <fieldset disabled>
+                <legend>Audio Output</legend>
+                <label><input type="radio" name="audio" value="tv" checked /> Living Room TV</label>
+                <label><input type="radio" name="audio" value="airpods" /> AirPods</label>
+                <label><input type="radio" name="audio" value="mac" /> MacBook Pro Speakers</label>
+              </fieldset>
+              <fieldset disabled>
+                <legend>AirPlay Display</legend>
+                <label><input type="checkbox" name="tv" checked /> Living Room TV</label>
+              </fieldset>
+              <fieldset disabled>
+                <legend>Sidecar</legend>
+                <label><input type="checkbox" name="ipad" /> iPad</label>
+              </fieldset>
+              <fieldset disabled>
+                <legend>Announcements</legend>
+                <label><input type="checkbox" name="aloud" /> Speak them aloud</label>
+              </fieldset>
+            </div>
+            <output class="dam-caption">Selected Living Room TV</output>
+          </div>
+          <div class="dam-touchbar" data-theme="dark" role="group" aria-label="Touch Bar"></div>
+          <div class="dam-keys" role="group" aria-label="Shortcuts">
+          <button type="button" data-key="b" disabled><span>Switcher</span> <kbd>⌃⌥⌘B</kbd></button>
+          <button type="button" data-key="a" disabled><span>Connect</span> <kbd>⌃⌥⌘A</kbd></button>
+          <button type="button" data-key="m" disabled><span>Mirror</span> <kbd>⌃⌥⌘M</kbd></button>
+          <button type="button" data-key="o" disabled><span>Audio</span> <kbd>⌃⌥⌘O</kbd></button>
+          <button type="button" data-key="d" disabled><span>Main</span> <kbd>⌃⌥⌘D</kbd></button>
+          <button type="button" data-key="r" disabled><span>Resolution</span> <kbd>⌃⌥⌘R</kbd></button>
+          <button type="button" data-key="s" disabled><span>Setups</span> <kbd>⌃⌥⌘S</kbd></button>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="features">
+        <h2 id="features">With no screen to look at</h2>
+        <ul>
+          <li><strong>Spoken prompts.</strong> Each change is announced, and pickers read their choices out, so you can connect a display before you have one.</li>
+          <li><strong>An iPad as the main display.</strong> Plug it in, and DAM connects it over Sidecar if the Mac has no other display.</li>
+          <li><strong>A broken screen kept off.</strong> It goes black and mirrors another display, so no window or pointer is lost on it.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="displays">
+        <h2 id="displays">Displays</h2>
+        <ul>
+          <li>Connect AirPlay receivers and Sidecar iPads, beside wired monitors.</li>
+          <li>Extend, mirror, or optimize a mirrored set for one of its displays.</li>
+          <li>Arrange them by dragging, or by picking a side: the iPad, left of the TV.</li>
+          <li>Pick resolutions and refresh rates a display doesn't offer, through a virtual display.</li>
+          <li>Dim any monitor, or set its own brightness over DDC.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="sound">
+        <h2 id="sound">Sound</h2>
+        <p>
+          Switch outputs from any app. List them in your order of preference, and DAM
+          follows it as they connect or drop. In between, your last choice stands.
+        </p>
+        <p>Displays and outputs can have nicknames, and the ones you never use can be hidden.</p>
+      </section>
+
+      <section aria-labelledby="shortcuts">
+        <h2 id="shortcuts">Shortcuts</h2>
+        <p>These work in any app, and each can be changed in Settings.</p>
+        <table>
+          <thead>
+            <tr><th scope="col">Keys</th><th scope="col">What it does</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row"><kbd>⌃⌥⌘B</kbd></th><td><strong>Switcher.</strong> Opens the Touch Bar switcher, or the menu on a Mac without one.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘A</kbd></th><td><strong>Quick Connect.</strong> Connects an AirPlay display or an iPad, even with no display attached.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘M</kbd></th><td><strong>Mirror / Extend.</strong> Picks where the AirPlay display is mirrored: nowhere, on one display or on all.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘O</kbd></th><td><strong>Cycle Audio.</strong> Picks an audio output.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘D</kbd></th><td><strong>Main Display.</strong> Picks the display with the menu bar.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘R</kbd></th><td><strong>Resolution.</strong> Picks a resolution for the display under the pointer.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘T</kbd></th><td><strong>Rotation.</strong> Turns the display under the pointer, where macOS allows it.</td></tr>
+            <tr><th scope="row"><kbd>⌃⌥⌘S</kbd></th><td><strong>Setups.</strong> Picks a saved setup.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section aria-labelledby="scripts">
+        <h2 id="scripts">Setups and scripts</h2>
+        <p>
+          A setup saves where the displays are, their resolutions, what mirrors what, the
+          main display and the audio output. Bring one back from the Touch Bar, the menu, a
+          shortcut or a script:
+        </p>
+        <pre tabindex="0"><code>alias DAM=/Applications/DAM.app/Contents/MacOS/DAM
+
+DAM connect iPad
+DAM setup apply Desk
+DAM display resolution main 2560x1440
+DAM audio set AirPods</code></pre>
+        <p><code>DAM help</code> lists the rest.</p>
+      </section>
+
+      <section aria-labelledby="streaming">
+        <h2 id="streaming">Streaming</h2>
+        <p>
+          DAM can make a display and stream it to a device on your network: to a
+          <a href="https://moonlight-stream.org">Moonlight</a> client, to a browser, or to the
+          OpenDisplay app. It can also set up the displays and sound when another app, such as
+          Sunshine or RustDesk, starts a session, and put them back afterwards. This is the
+          newest part, and the least tested.
+        </p>
+      </section>
+
+      <section aria-labelledby="install">
+        <h2 id="install">Install</h2>
+        <p>
+          DAM needs macOS 13.3 or later, on an Intel or Apple silicon Mac. The Touch Bar is
+          optional.
+        </p>
+        <ol>
+          <li>Download <a href="https://github.com/mmmeon/dam/releases/latest">the latest release</a> and drag DAM to Applications.</li>
+          <li>Open it. It isn't notarized by Apple, so macOS stops it the first time: allow it in System Settings › Privacy &amp; Security.</li>
+          <li>To connect AirPlay displays, give it Accessibility access. DAM turns them on through Screen Mirroring, as you would by hand.</li>
+        </ol>
+        <p>
+          Each release is built on GitHub from the public source. To check that yours was,
+          with the GitHub command line tool:
+        </p>
+        <pre tabindex="0"><code>gh attestation verify --repo mmmeon/dam FILE</code></pre>
+        <p>To try changes before they are released, get <a href="https://github.com/mmmeon/dam/releases/download/nightly/DAM-nightly.dmg">the nightly</a>.</p>
+      </section>
+
+      <section aria-labelledby="tested">
+        <h2 id="tested">Where it has been tested</h2>
+        <p>
+          On two devices so far: a MacBook Pro with a Touch Bar (MacBookPro14,2) on macOS 13,
+          and an iPad Pro (iPad6,3) on iPadOS 16. On anything else it may work, but nobody has
+          confirmed it. <a href="https://github.com/mmmeon/dam/blob/main/SUPPORT.txt">The list</a> has each feature, and
+          <a href="https://github.com/mmmeon/dam/issues">a report</a> from another Mac or iPad is welcome.
+        </p>
+      </section>
+    </main>
+    <footer>
+      <small>Written by Claude, maintained by <a href="https://mmmeon.com">mmmeon</a>. MIT licensed.</small>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,243 @@
+/* The interactive sketch of DAM: two screens, the menu, the Touch Bar and the
+   shortcut keys, all showing one state. demo.js sets data attributes, checked,
+   aria-pressed and text; everything about looks is here.
+   Every part keeps its box whatever the state, so nothing around it moves. */
+:where(.dam-demo) {
+  container: dam-demo / inline-size;
+  border-block: var(--border-width) solid var(--color-border);
+}
+
+:where(.dam-desk) {
+  display: grid;
+}
+
+/* The screens. --h is the TV's height: the largest at which the TV and the
+   iPad fit both side by side (2.65 heights wide) and stacked (1.7 tall). */
+:where(.dam-screens) {
+  container-type: size;
+  block-size: 16rem;
+  background: var(--color-surface);
+}
+
+:where(.dam-screens > div) {
+  --h: min(100cqb / 1.85, 100cqi / 2.8);
+
+  display: grid;
+  place-content: center;
+  place-items: center;
+  gap: var(--space-1);
+  block-size: 100%;
+}
+
+:where(.dam-screen) {
+  position: relative;
+  display: grid;
+  place-content: end center;
+  overflow: hidden;
+  box-sizing: border-box;
+  padding-block-end: var(--space-2);
+  text-align: center;
+  font-size: var(--text-xs);
+  line-height: var(--leading-tight);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-text);
+}
+
+:where(.dam-screen[data-screen="tv"]) {
+  block-size: var(--h);
+  aspect-ratio: 16 / 9;
+  grid-area: 2 / 2;
+}
+
+:where(.dam-screen[data-screen="ipad"]) {
+  block-size: calc(var(--h) * 0.6);
+  aspect-ratio: 4 / 3;
+}
+
+:where([data-side="left"] > .dam-screen[data-screen="ipad"]) { grid-area: 2 / 1; }
+:where([data-side="right"] > .dam-screen[data-screen="ipad"]) { grid-area: 2 / 3; }
+:where([data-side="above"] > .dam-screen[data-screen="ipad"]) { grid-area: 1 / 2; }
+:where([data-side="below"] > .dam-screen[data-screen="ipad"]) { grid-area: 3 / 2; }
+
+:where(.dam-screen[data-state="off"]) {
+  color: var(--color-text-muted);
+  background: none;
+  border: var(--border-width) dashed var(--color-border-strong);
+}
+
+/* The main display is the one with the menu bar, as macOS draws it. */
+:where(.dam-screen)::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  block-size: var(--space-2);
+}
+
+:where(.dam-screen[data-main])::before {
+  background: var(--color-text);
+}
+
+/* A window of a fixed size in points, so it shrinks as the resolution grows. */
+:where(.dam-screen)::after {
+  content: "";
+  position: absolute;
+  inset: var(--space-4) auto auto var(--space-2);
+  inline-size: calc(20% * 1080 / var(--points, 1080));
+  aspect-ratio: 4 / 3;
+  border: var(--border-width) solid var(--color-border-strong);
+  transition: inline-size var(--duration-normal) var(--ease);
+}
+
+:where(.dam-screen[data-state="off"])::after {
+  content: none;
+}
+
+:where(.dam-screen > *) {
+  display: block;
+  margin: 0;
+}
+
+:where(.dam-screen > span) {
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* What DAM says: one line, always there. */
+:where(.dam-caption) {
+  display: block;
+  overflow: hidden;
+  padding: var(--space-2) var(--gutter);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--weight-medium);
+  border-block: var(--border-width) solid var(--color-border);
+}
+
+:where(.dam-menu) {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+  padding: var(--gutter);
+}
+
+:where(.dam-menu fieldset) {
+  min-inline-size: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+:where(.dam-menu legend) {
+  padding: 0;
+  font-size: var(--text-sm);
+  font-weight: var(--weight-normal);
+  color: var(--color-text-muted);
+}
+
+:where(.dam-menu label) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  padding-block: var(--space-1);
+}
+
+:where(.dam-menu label:has(:disabled)) {
+  color: var(--color-text-muted);
+}
+
+/* The Touch Bar is dark on every Mac, so it is here in both schemes
+   (data-theme="dark" in the markup). It scrolls sideways when it is narrower
+   than its buttons. */
+:where(.dam-touchbar) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+  overflow-x: auto;
+  box-sizing: border-box;
+  block-size: 3.5rem;
+  padding-inline: var(--gutter);
+  white-space: nowrap;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+:where(.dam-touchbar > *) {
+  flex: none;
+}
+
+:where(.dam-touchbar > [data-space]) {
+  flex: 1 0 var(--space-4);
+}
+
+:where(.dam-touchbar > [role="group"]) {
+  display: flex;
+}
+
+/* Joined segments share one line between them. */
+:where(.dam-touchbar > [role="group"] > * + *) {
+  margin-inline-start: calc(-1 * var(--border-width));
+}
+
+:where(.dam-touchbar > [role="group"] > [aria-pressed="true"]) {
+  position: relative;
+}
+
+:where(.dam-keys) {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(8.5rem, 1fr));
+  gap: var(--space-2);
+  padding: var(--gutter);
+}
+
+:where(.dam-keys button) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+@container dam-demo (inline-size >= 48rem) {
+  :where(.dam-desk) {
+    grid-template-columns: minmax(0, 1fr) 18rem;
+  }
+
+  :where(.dam-screens) {
+    block-size: 24rem;
+  }
+
+  :where(.dam-menu) {
+    border-inline-start: var(--border-width) solid var(--color-border);
+  }
+
+  :where(.dam-caption) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Narrow, the caption stays with the screens, above the menu. */
+@container dam-demo (inline-size < 48rem) {
+  :where(.dam-caption) {
+    order: 1;
+  }
+
+  :where(.dam-menu) {
+    order: 2;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    border-block-end: var(--border-width) solid var(--color-border);
+  }
+}
+
+/* The icon beside the page's title. */
+:where(.dam-title) {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+:where(.dam-title > svg) {
+  flex: none;
+  inline-size: 2em;
+  block-size: 2em;
+}

@@ -1,0 +1,12 @@
+/* The icon beside the page's title. */
+:where(.ick-title) {
+  display: flex;
+  gap: var(--space-3);
+  align-items: center;
+}
+
+:where(.ick-title > svg) {
+  flex: none;
+  inline-size: 2em;
+  block-size: 2em;
+}

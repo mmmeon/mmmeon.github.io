@@ -1,0 +1,24 @@
+/* A task followed through its steps. */
+
+/* Where the task stands after a step, in the margin beside it. */
+:where(.stands > dl) {
+  inline-size: 100%;
+  margin-block-start: 0;
+}
+
+:where(.stands > p) {
+  margin-block: 0 var(--space-2);
+  font-weight: var(--weight-bold);
+}
+
+/* A piece of the queue file. A row is one long line, so it wraps here as it
+   would in an editor. */
+:where(pre[data-wrap]) {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* A command in the table of steps stays in one piece. */
+:where(.editorial) td > code:only-child {
+  white-space: nowrap;
+}

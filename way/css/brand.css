@@ -1,0 +1,7 @@
+/* Tier 3: the brand. way keeps the starter's grayscale default. The one colour
+   is the assistant's: the pink its marks are drawn in (ai/mark). */
+@layer brand {
+  :root {
+    --way-assistant: oklch(0.682 0.240 353.5);
+  }
+}

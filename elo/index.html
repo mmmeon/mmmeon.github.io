@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="elo is an XMPP messaging app for Android and the desktop, with chats and private groups encrypted with OMEMO. It isn't released yet." />
+    <title>elo: an XMPP messaging app</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>elo</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#encryption">Encryption</a></li>
+          <li><a href="#files">Files</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="../pud/">pud</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>elo</h1>
+            <p>
+              A messaging app for Android and the desktop. It speaks XMPP, so you use it with an
+              account on a server you choose, and write to people whatever XMPP app they have.
+            </p>
+            <p>
+              Chats and private groups are encrypted with OMEMO. There are no bubbles: their messages
+              start at the edge, and yours are set further in and greyer.
+            </p>
+            <p>It isn't released yet, so there is nothing to download.</p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>In use, not released</dd></div>
+            <div><dt>Phone</dt><dd>Android 8 or later</dd></div>
+            <div><dt>Computer</dt><dd>Desktop window</dd></div>
+            <div><dt>Network</dt><dd>XMPP</dd></div>
+            <div><dt>Written in</dt><dd>Kotlin, with Compose</dd></div>
+          </dl>
+        </header>
+
+        <figure data-variant="wide">
+          <img src="images/wide.webp" width="1800" height="1334" alt="elo on a wide screen, dark: a list of six chats with their last messages on the left, and the open chat about a bike for sale on the right" />
+          <figcaption>
+            A wide screen, or an unfolded phone, has the list and a chat side by side. This is the
+            demo, with made-up people: it calls its chats sms, and only the demo has the camera entry.
+          </figcaption>
+        </figure>
+
+        <hr />
+
+        <section aria-labelledby="chats">
+          <h2 id="chats">One list for everything</h2>
+          <figure data-variant="margin">
+            <img src="images/chat-light.webp" width="800" height="495" loading="lazy" alt="The same chat on a phone in the light theme: a narrow rail of round letters on the left, and the messages beside it" />
+            <figcaption>The same chat on a phone, in the light theme.</figcaption>
+          </figure>
+          <p>
+            Every chat is a round letter or picture in a rail at the side, and the open one joins the page beside
+            it. Swipe the rail and it opens into a list with names.
+          </p>
+          <ul>
+            <li><strong>Several accounts</strong> share the list. Each has a colour, shown in the rail and in the chat's header.</li>
+            <li><strong>Search</strong> goes through your messages, not only the names.</li>
+            <li><strong>Mute or archive a chat.</strong> An archived one comes back with its next message, unless it is muted too.</li>
+            <li><strong>Drafts</strong> stay in the chat they were written in.</li>
+          </ul>
+          <p>elo follows the system's light or dark setting, or keeps to the one you pick.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="encryption">
+          <h2 id="encryption">What is encrypted, and what isn't</h2>
+          <figure data-variant="margin">
+            <img src="images/plain.webp" width="800" height="478" loading="lazy" alt="A chat's details: its header says xmpp, not encrypted, the switch Encrypt messages is off, and under it: The servers on the way can read what you send" />
+            <figcaption>An unencrypted chat says so in its header.</figcaption>
+          </figure>
+          <p>
+            Messages in chats and private groups are encrypted with OMEMO. If nobody on the other
+            side has a device that can read a message, it fails and says why, and elo doesn't send it
+            unencrypted instead.
+          </p>
+          <p>These are the limits:</p>
+          <ul>
+            <li>You can turn encryption off for a chat. The servers on the way can then read it.</li>
+            <li>Texts through <a href="https://cheogram.com">Cheogram</a>, a gateway to phone numbers, can't be encrypted.</li>
+            <li>Groups that aren't private can't be encrypted, and private messages inside a group aren't either.</li>
+            <li>The screen lock covers the window only. Messages still arrive, and the lock does not encrypt the database.</li>
+            <li>That database holds your messages, your keys and your password as they are. Only the app can read it, or on a computer only your user.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="groups">
+          <h2 id="groups">Private groups</h2>
+          <figure data-variant="margin">
+            <img src="images/group.webp" width="800" height="556" loading="lazy" alt="A group called Trip to the lake. A notice says that kit can read this group from now on, and the next message is held back: kit came into the group before this was sent, and would read it too. Tap to try again." />
+            <figcaption>Kit came in, so the next message waits.</figcaption>
+          </figure>
+          <p>
+            A group is a room on somebody's server, and elo doesn't take the room's word for who is
+            in it or who wrote something. An encrypted message has to be made with a key that the
+            sender's own server has for them.
+          </p>
+          <p>
+            Before each encrypted message elo asks the room who its members are. If someone is new,
+            the chat says so and the message waits for you to send it again. If the room was opened to others, messages fail.
+          </p>
+          <p>
+            A nickname from a room never becomes a contact's name, and is shown with a
+            <code>~</code> before it. An invitation only makes an entry in the list, and
+            nobody is asked anything until you accept it.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="files">
+          <h2 id="files">Pictures, voice messages and files</h2>
+          <p>
+            Voice messages and videos play in the chat. Files from your contacts load by themselves up to 25&nbsp;MB.
+            Larger ones wait for a tap, up to 100&nbsp;MB, or 50&nbsp;MB if they are encrypted.
+          </p>
+          <figure data-variant="wide">
+            <img src="images/files.webp" width="1800" height="1052" loading="lazy" alt="Three columns: the chat list, a chat with pictures, two sound players, a video and a PDF, and a panel with the chat's settings, its pictures and its files" />
+            <figcaption>With more room, a chat's settings, pictures and files stay open beside it. The pictures here are stand-ins.</figcaption>
+          </figure>
+          <p>
+            On Android, elo makes a smaller copy of a picture, without the original's location and other data, and can
+            shrink a video that is too large for your server. It also takes stickers from the keyboard, and
+            what other apps share.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="android">
+          <h2 id="android">On Android</h2>
+          <figure data-variant="margin">
+            <img src="images/code.webp" width="800" height="500" loading="lazy" alt="A text that says Your code is 118-204, with 118204 in large figures under it, and Tap to copy" />
+            <figcaption>A one-time code, large enough to read at a glance.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Notifications</strong> are off until you turn them on. elo then stays connected in the background, which uses some battery. They show the name and message, the name only, or neither.</li>
+            <li><strong>Screen lock</strong> with the phone's fingerprint, face or PIN, right away or after up to an hour.</li>
+            <li><strong>Screen security</strong> blocks screenshots and hides elo in the app switcher.</li>
+            <li><strong>Names from the phone's contacts</strong>, if you turn that on. elo doesn't send them anywhere.</li>
+            <li><strong>One-time codes</strong> are shown large, with a tap to copy.</li>
+          </ul>
+          <p>
+            The desktop app is a window around the same screens, and has none of these except the
+            codes.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="look">
+          <h2 id="look">Where the look comes from</h2>
+          <p>
+            elo looks like hello sms, a texting app for Android that was last updated in 2015 and has
+            long been gone from Google Play. Its layout is rebuilt from scratch in Compose, with the
+            colours, sizes and timings of version 2.2.28, and with icons redrawn rather than copied.
+            elo is a separate project, with no connection to hello sms or the people who made it.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="status">
+          <h2 id="status">What works so far</h2>
+          <p>
+            On a real phone: texts through Cheogram, encrypted pictures from
+            <a href="https://gajim.org">Gajim</a>, voice messages, stickers, the unfolded screen and the
+            screen lock.
+          </p>
+          <p>
+            Built and tested on a computer, but still to be checked on a phone: private groups, group texts,
+            very large files, several accounts at once and battery use over a day.
+          </p>
+          <p>
+            elo uses <a href="https://github.com/tigase/halcyon">Halcyon</a> for XMPP, in a dated build, because no release of it has
+            OMEMO yet. Halcyon is under the AGPL 3.0, so elo will be too once it is shared.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="pud">
+          <h2 id="pud">The same screens for something else</h2>
+          <p>
+            <a href="../pud/">pud</a>, a tool for coding agent sessions, has an Android app made of elo's screens, with
+            sessions in place of people. The two apps share no messages, accounts or keys.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>elo, by <a href="https://mmmeon.com">mmmeon</a>. See also <a href="../pud/">pud</a>.</small>
+    </footer>
+  </body>
+</html>

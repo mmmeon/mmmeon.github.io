@@ -1,0 +1,62 @@
+/* A small square beside plain text. The square sits to the side and every
+   line of text, a second one included, starts at the same place.
+     <span class="status" data-variant="success">Strong<small>-48 dBm</small>
+  </span>
+   Classes: .status. data-variant: status, stack, success, warning, danger.
+   The colour is not announced, so the word must say what it means.
+   Page: examples/status.html. */
+:where(.status) {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.5em;
+  white-space: nowrap;
+}
+
+:where(.status)::before {
+  content: "";
+  align-self: center;
+  inline-size: 0.5em;
+  block-size: 0.5em;
+  background: var(--color-text-muted);
+}
+
+:where(.status > *) {
+  grid-column: 2;
+}
+
+:where(.status > small) {
+  color: var(--color-text-muted);
+}
+
+/* A column heading over status cells starts where their text does: one square
+   and one gap in. */
+:where(:is(th, td)[data-variant="status"]) {
+  text-indent: 1em;
+}
+
+/* Stacked rows put the label first, so there is nothing to line up with. */
+@container (inline-size < 40rem) {
+  :where(table[data-variant~="stack"] td[data-variant="status"]) {
+    text-indent: 0;
+  }
+}
+
+:where(.status[data-variant="success"])::before {
+  background: var(--color-success);
+}
+
+:where(.status[data-variant="warning"])::before {
+  background: var(--color-warning);
+}
+
+:where(.status[data-variant="danger"])::before {
+  background: var(--color-danger);
+}
+
+/* Forced colours drop a background drawn from a mixed or themed colour, so
+   the square takes the text colour. The words say which status it is. */
+@media (forced-colors: active) {
+  :where(.status, .status[data-variant])::before {
+    background: var(--sys-text);
+  }
+}

@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="pud is a command line tool that starts coding agent sessions on whichever of your machines has room. It uses SSH, tmux and git." />
+    <title>pud: agent sessions on the machine with room</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>pud</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#commands">Commands</a></li>
+          <li><a href="#builds">Builds</a></li>
+          <li><a href="#phone">Phone</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/mmmeon/pud">GitHub</a></li>
+          <li><a href="../elo/">elo</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>pud</h1>
+            <p>
+              A command line tool that starts coding agent sessions on whichever of your machines
+              has room, and keeps any one machine from taking on more than it can hold.
+            </p>
+            <p>
+              It uses plain SSH, tmux and git. There is no server to set up and no cloud. An Android
+              app shows the same sessions as chats.
+            </p>
+            <p>
+              <a href="#install" data-variant="button main">Install</a>
+              <a href="https://github.com/mmmeon/pud" data-variant="button">Source code</a>
+            </p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>Public, no release yet</dd></div>
+            <div><dt>Runs on</dt><dd>Linux</dd></div>
+            <div><dt>App</dt><dd>Android 11 or later, not released</dd></div>
+            <div><dt>Written in</dt><dd>Rust, with no crates</dd></div>
+            <div><dt>Licence</dt><dd><a href="#licence">MIT and Apache 2.0</a></dd></div>
+          </dl>
+        </header>
+
+        <figure data-variant="wide">
+          <pre tabindex="0"><code>$ pud status
+machine  state      pud       heavy  load/core  mem   stall       free   needs               why
+laptop   full       1/1       0/1    0.31       62%   -           118G   1 waiting           1 pud sessions, budget 1
+desktop  warn       0/1       1/2    1.12       48%   cpu 12%     204G   -                   memory 48% used, load 1.12 per core
+         heavy: cargo by game, 4m
+server   ok         2/8       0/2    0.22       35%   -           310G   1 done              2 of 8 pud sessions
+
+$ pud pick
+server
+
+$ pud ls
+machine  state    time  harness  directory  name  tmux
+laptop   waiting    3m  claude   ~/r/blog  blog-fonts  pud-blog-1:@2.%4
+server   done       1m  claude   ~/r/shop  shop-search  pud-shop-1:@3.%7  [card 1m: Which database should it use?]
+server   busy       8m  claude   ~/r/notes  notes-sync  pud-notes-1:@5.%9  [working 2m: the import]</code></pre>
+          <figcaption>
+            A drawing of a terminal, with made-up machines and sessions. The laptop is full and the desktop is
+            busy, so a new session goes to the server.
+          </figcaption>
+        </figure>
+
+        <hr />
+
+        <section aria-labelledby="room">
+          <h2 id="room">What counts as room</h2>
+          <p>
+            You list your machines in one file and say how many sessions each may take. pud then looks
+            at each over SSH: its memory, its load, what work there is waiting for, and how
+            many builds it is running.
+          </p>
+          <p>
+            A machine that is full, or low on memory, gets no new session, and pud says why. Among the
+            rest it prefers a calm one with few sessions for its size. A machine that lacks something you need, such as
+            16&nbsp;GB of free memory, is left out.
+          </p>
+          <pre tabindex="0"><code># A machine with no ssh is this one.
+[[machine]]
+name = "laptop"
+budget = 1            # how many pud sessions it takes
+
+[[machine]]
+name = "desktop"
+ssh = "desktop"       # a Host from ssh_config, or user@host
+budget = 1
+
+[[machine]]
+name = "server"
+ssh = "server"        # its budget goes by its size</code></pre>
+          <p>Without the file, the pool is the machine you are on.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="commands">
+          <h2 id="commands">Commands</h2>
+          <p>
+            A session is <a href="https://claude.com/claude-code">Claude Code</a> in tmux, so you can attach to it from
+            any terminal. <code>pud ls</code> also lists other agents it finds running, such as Codex or OpenCode.
+          </p>
+          <table>
+            <caption>The ones marked “not tried” are built, but had not been run when pud's readme was written.</caption>
+            <thead>
+              <tr><th scope="col">Command</th><th scope="col">What it does</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row"><code>pud status</code></th><td>Shows every machine: sessions, load, memory and disk.</td></tr>
+              <tr><th scope="row"><code>pud pick</code></th><td>Names the machine that a new session should go to.</td></tr>
+              <tr><th scope="row"><code>pud start</code></th><td>Starts a session there, with the repository and a first prompt. <small>Not tried.</small></td></tr>
+              <tr><th scope="row"><code>pud ls</code></th><td>Lists every live agent session, the waiting ones first.</td></tr>
+              <tr><th scope="row"><code>pud read</code></th><td>Shows a session's last lines. <small>Not tried.</small></td></tr>
+              <tr><th scope="row"><code>pud attach</code></th><td>Opens its tmux pane. <small>Not tried.</small></td></tr>
+              <tr><th scope="row"><code>pud send</code></th><td>Types a text into it, but not over a question that it has open. <small>Not tried.</small></td></tr>
+              <tr><th scope="row"><code>pud stop</code></th><td>Ends a session that pud started. <small>Not tried.</small></td></tr>
+            </tbody>
+          </table>
+          <p>
+            <code>pud --help</code> has the rest, among them a log of what happened while you were
+            away and a cleanup of old build output.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="builds">
+          <h2 id="builds">Builds go where there is room too</h2>
+          <pre tabindex="0"><code>pud run-jailed --offline -- cargo build --release</code></pre>
+          <p>
+            This sends the checkout you are in, uncommitted files too, to the machine that suits
+            best. The command runs there, its output comes back as it goes, and so does its exit
+            code. If no other machine has room, it waits, and then runs on this one.
+          </p>
+          <p>
+            The jail is a sandbox. Of your home directory it sees only toolchains, such as rustup and pnpm, and the folders on your <code>PATH</code> named <code>bin</code>, <code>sbin</code> or <code>shims</code>. A build can read all in those, so keep no secrets there. With <code>--offline</code> it has no
+            network. Without it, it reaches package registries and nothing else, unless you allow more hosts.
+            <code>pud run</code> is the same without the jail, for you rather than for agents. <small>Not tried.</small>
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="agents">
+          <h2 id="agents">For the agents</h2>
+          <p>
+            An agent can call pud from its shell, and gets an exit code and a short line back.
+          </p>
+          <ul>
+            <li><code>pud room</code> says whether one more session fits here, and with <code>--heavy</code> whether one that builds does.</li>
+            <li><code>pud report</code> puts one line about its work in <code>pud ls</code>. <small>Not tried.</small></li>
+            <li><code>pud card</code> puts up a question with two to four answers, for you to pick one. <small>Not tried.</small></li>
+            <li><code>pud events</code> lets one session follow the others without missing what is logged.</li>
+          </ul>
+          <p>
+            A card is what an agent says, not an instruction. An answer is a choice: it runs no
+            command and approves nothing else.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="phone">
+          <h2 id="phone">On the phone</h2>
+          <figure data-variant="margin">
+            <div class="phone" role="img" aria-label="The app: a rail with three sessions, and one of them open. Its header says shop-search, server, Asks: Which database should it use? Under a short conversation is the question, with three answers as buttons: Postgres, SQLite, and Ask me again tomorrow.">
+              <div class="phone-rail">
+                <span><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6" /><path d="m14.5 14.5 6 6" /></svg></span>
+                <span data-open><b>s</b></span>
+                <span data-new><b>b</b></span>
+                <span><b>n</b></span>
+                <span><svg viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" /></svg></span>
+              </div>
+              <div class="phone-chat">
+                <header><strong>shop-search</strong><small>server, Asks: Which database should it use?</small></header>
+                <p data-mine><small>9:41 AM</small>add search to the shop</p>
+                <p>I looked at both. The catalogue is small, so either would do.</p>
+                <div class="phone-card">
+                  <small>shop-search on server asks</small>
+                  <strong>Which database should it use?</strong>
+                  <p>SQLite needs no server, but only one machine can write to it.</p>
+                  <span>Postgres</span>
+                  <span>SQLite</span>
+                  <span>Ask me again tomorrow</span>
+                </div>
+                <footer>hello… <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m10 7 5 5-5 5" /></svg></footer>
+              </div>
+            </div>
+            <figcaption>A drawing of the app, with a made-up session.</figcaption>
+          </figure>
+          <p>
+            The Android app isn't released yet. It is for answering agents when you are away from the keyboard. It opens on
+            a session that needs you. What was said there is its messages, what you write is typed in its terminal, and
+            the terminal itself is one tap away.
+          </p>
+          <ul>
+            <li>A card's answers come as buttons.</li>
+            <li>A button stops a session's turn.</li>
+            <li>Several machines share one list, each with its own colour. The sessions that need you come first.</li>
+          </ul>
+          <p>
+            It can read a session that waits at a permission prompt, but not answer that prompt.
+            It can't start sessions, and it asks the machines only while it is on the screen, so there
+            are no notifications.
+          </p>
+          <h3>The phone's key</h3>
+          <p>
+            The app connects to each machine over SSH, with a key made in Android's keystore that can't
+            be taken out. The line it gives you for <code>authorized_keys</code> limits that key to
+            a few pud commands on that machine, with no shell. Still, whoever holds the unlocked
+            phone can have the agents there do whatever they may do. The app has a screen lock,
+            which is off at first.
+          </p>
+          <p>
+            Its screens are those of <a href="../elo/">elo</a>, a messaging app, with sessions in place
+            of people. The two are separate apps, because elo takes messages from strangers and
+            this one holds a key that steers agents.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="install">
+          <h2 id="install">Install</h2>
+          <p>There are no builds to download yet, so you need Rust, 1.89 or later:</p>
+          <pre tabindex="0"><code>cargo install --git https://github.com/mmmeon/pud</code></pre>
+          <p>
+            Then list your machines in <code>~/.config/pud/machines.toml</code>.
+            <a href="https://github.com/mmmeon/pud/blob/HEAD/examples/machines.toml">The sample file</a> has more settings.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="needs">
+          <h2 id="needs">What it needs</h2>
+          <ul>
+            <li><strong>Linux.</strong> A Mac can be in the pool to watch its sessions, but starting one there is untested.</li>
+            <li><strong>On each machine:</strong> git, tmux, Claude Code, and an SSH login from the machine you run pud on. pud itself only has to be there for a session that calls it, or for the app.</li>
+            <li><strong>For the jail:</strong> <a href="https://github.com/containers/bubblewrap">bubblewrap</a>. To reach package registries from it, also Node and <a href="https://github.com/anthropic-experimental/sandbox-runtime">sandbox-runtime</a>.</li>
+            <li><strong>To build it:</strong> Rust 1.89 or newer. Only 1.99 has been tried.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="licence">
+          <h2 id="licence">Licence</h2>
+          <p>
+            pud is under the MIT licence, except for what comes from
+            <a href="https://github.com/ZingerLittleBee/heeler">Heeler</a>, which is under the Apache
+            License 2.0: a part that recognises agents, ported to Rust and changed, and its test cases.
+          </p>
+          <p>
+            pud works with Claude Code, which is made by Anthropic. Anthropic didn't make pud and
+            doesn't endorse it.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>pud, by <a href="https://mmmeon.com">mmmeon</a>. See also <a href="../elo/">elo</a>.</small>
+    </footer>
+  </body>
+</html>

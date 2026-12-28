@@ -1,0 +1,5 @@
+/* Tier 3: the brand. elo and pud keep the starter's grayscale default, as the
+   apps are black, white and grey themselves. A theme file would be imported
+   here, and overrides of elements go in the brand layer below. */
+@layer brand {
+}

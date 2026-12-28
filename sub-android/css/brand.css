@@ -1,0 +1,5 @@
+/* Tier 3: the brand. sub and sub-android keep the starter's grayscale default.
+   A theme file would be imported here, and overrides of elements go in the
+   brand layer below. */
+@layer brand {
+}

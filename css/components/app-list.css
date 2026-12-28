@@ -1,0 +1,74 @@
+/* A list of apps: what each is on one side, its pictures on the other, a line
+   between apps. The pictures share one height and scroll sideways when they
+   don't fit. Narrow, they go under the text. An app without pictures is only
+   its text.
+
+     <div class="app-list">
+       <article>
+         <div><h2><a href="…">Name</a></h2><p data-variant="note">…</p><p>…</p></div>
+         <ul role="list" aria-label="Pictures of Name" tabindex="0"><li>…</li></ul>
+       </article>
+     </div>
+*/
+:where(.app-list) {
+  container: app-list / inline-size;
+}
+
+:where(* + .app-list) {
+  margin-block-start: var(--space-6);
+}
+
+:where(.app-list > article) {
+  display: grid;
+  gap: var(--space-5) var(--space-7);
+  padding-block: var(--space-6);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+:where(.app-list > article > *) {
+  min-inline-size: 0;
+}
+
+:where(.app-list > article > div > :first-child) {
+  margin-block-start: 0;
+}
+
+:where(.app-list > article > ul) {
+  display: flex;
+  gap: var(--gutter);
+  max-inline-size: none;
+  margin: 0;
+  padding: 0;
+  overflow-x: auto;
+  list-style: none;
+}
+
+:where(.app-list > article > ul > li) {
+  flex: none;
+  margin: 0;
+}
+
+/* A terminal drawing, as text. The list scrolls, so it doesn't. */
+:where(.app-list > article > ul pre) {
+  margin: 0;
+  overflow: visible;
+}
+
+:where(.app-list img) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: 14rem;
+  border: var(--border-width) solid var(--color-border);
+}
+
+@container app-list (inline-size >= 48rem) {
+  :where(.app-list > article) {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  :where(.app-list img) {
+    block-size: 18rem;
+  }
+}

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="are,na is an unofficial Are.na client for Android phones, tablets and TVs. It is not affiliated with Are.na, and it isn't released yet." />
+    <title>are,na: an unofficial Are.na client for Android</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>are,na</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#read">Reading</a></li>
+          <li><a href="#connect">Connecting</a></li>
+          <li><a href="#accounts">Accounts</a></li>
+          <li><a href="#wide">Wide screens</a></li>
+          <li><a href="#tv">TV</a></li>
+          <li><a href="#schemes">Colour schemes</a></li>
+          <li><a href="#status">Status</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>are,na</h1>
+            <p>
+              An Android app for <a href="https://www.are.na">Are.na</a>: read channels, connect
+              blocks, and add to them from any app that can share.
+            </p>
+            <p>
+              It is unofficial. Are.na didn't make it and isn't affiliated with it. The layout
+              follows Are.na's own iOS app, rebuilt as a native Android one.
+            </p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>Not released yet</dd></div>
+            <div><dt>Platform</dt><dd>Android 8 or later</dd></div>
+            <div><dt>Screens</dt><dd>Phone, tablet, TV</dd></div>
+          </dl>
+        </header>
+
+        <figure data-variant="wide">
+          <img class="shot" src="img/channel.webp" width="1920" height="1200" alt="A public channel called weather / skies on a tablet: its title in green, when it was started and changed, then five columns of square tiles, some of them images and some short texts" />
+          <figcaption>A channel on a tablet, in the dense display. The people, channels and pictures in these screenshots are made up.</figcaption>
+        </figure>
+
+        <hr />
+
+        <section aria-labelledby="read">
+          <h2 id="read">Reading</h2>
+          <figure data-variant="margin">
+            <img class="shot" src="img/block.webp" width="216" height="330" loading="lazy" alt="A block's details on a phone: when it was added and by whom, its dimensions, a Connect button, and the channels it is in, grouped by month" />
+            <figcaption>A block's details, with the channels it is in.</figcaption>
+          </figure>
+          <p>
+            A channel is a grid of its blocks, shown as a feed, spacious or dense. The grid is as
+            long as the channel from the start, so the scrollbar shows where you are and you can
+            jump to the middle of a long one.
+          </p>
+          <p>
+            Open a block and swipe to the next one. Drag it up for its description, its comments
+            and every channel it is connected to. Videos play in place, including those
+            from YouTube and Vimeo. A link or a file shows its preview and a button that opens it.
+          </p>
+          <p>
+            What has loaded of a channel is stored on the device, so it is there at once the
+            next time, and without a connection.
+          </p>
+          <p>A channel's name has the colour of who can use it, wherever it appears:</p>
+          <ul class="channel-kinds" role="list">
+            <li class="status" data-variant="success"><strong>Public</strong><small>Anyone can view and add.</small></li>
+            <li class="status"><strong>Closed</strong><small>Anyone can view, collaborators add.</small></li>
+            <li class="status" data-variant="danger"><strong>Private</strong><small>Only collaborators can view and add.</small></li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="connect">
+          <h2 id="connect">Connecting</h2>
+          <figure data-variant="margin">
+            <img class="shot" src="img/connect.webp" width="216" height="341" loading="lazy" alt="The Connect sheet on a phone: a search field, New channel, and a list of channels in red, green and grey. Two are picked, with a black frame and a tick" />
+            <figcaption>Two channels picked. The tick on the left marks one that already has the block.</figcaption>
+          </figure>
+          <p>
+            Tap a channel to connect a block to it. Hold one to pick several, up to 20, and connect
+            to all of them together. The channels where you put the block before are ticked, and a
+            new channel can be made from the same list.
+          </p>
+          <p>
+            Share text, a link or files from another app, and the same list opens over it. It takes
+            up to 50 files at a time, of up to 30 MB each. In the app, <kbd>+</kbd> makes a
+            block from text with Markdown, images, the camera or files.
+          </p>
+          <p>
+            If only part of it goes through, the app says what was added and what wasn't, and offers
+            the rest again. When it can't tell whether something arrived, it says so and doesn't
+            send it twice by itself.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="order">
+          <h2 id="order">Putting a channel in order</h2>
+          <figure data-variant="margin">
+            <img class="shot" src="img/rearrange.webp" width="216" height="387" loading="lazy" alt="A channel being rearranged on a phone: a tile lifted from the grid and held over its neighbours, with a grip in the corner of each tile" />
+            <figcaption>Rearranging a channel.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Rearrange.</strong> Drag a tile to its new place, or send it to the top or the bottom from its menu.</li>
+            <li><strong>Select.</strong> Pick several tiles, then connect them to another channel or remove them together.</li>
+            <li><strong>Remove, with undo.</strong> A connection you remove can be put back for a few seconds.</li>
+            <li><strong>Edit.</strong> Change a channel's title, description and privacy, or the text and title of a block that is yours.</li>
+          </ul>
+          <p>
+            Groups work too: make one, invite people by username, email or link, and change what
+            each member may do.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="accounts">
+          <h2 id="accounts">What your account changes</h2>
+          <p>
+            You sign in on Are.na's own page, in the browser, so the app never sees your password.
+            Are.na offers its search to Premium accounts only, and the app has to follow that.
+          </p>
+          <ul>
+            <li><strong>No account.</strong> Reading. The app opens on one channel, and you can go on from there.</li>
+            <li><strong>Free.</strong> The feed, notifications, connecting and editing. Search finds your own channels by title, and the blocks of a channel that are already on the device.</li>
+            <li><strong>Premium.</strong> All of that, Explore, and search across all of Are.na, with filters, or through the whole of a channel.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="wide">
+          <h2 id="wide">On a wide screen</h2>
+          <p>
+            Where there is room, as on a tablet on its side, a block opens beside its grid, and
+            swiping through the blocks moves the grid along. If you prefer a block to fill the screen, turn the split
+            view off in Settings.
+          </p>
+          <p>TalkBack reads headings, sheets and video positions, on any size of screen.</p>
+          <figure class="shot-clear" data-variant="wide">
+            <picture>
+              <source srcset="img/split-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img class="shot" src="img/split-light.webp" width="1920" height="1200" loading="lazy" alt="A tablet on its side: two columns of a channel's tiles on the left, and the open block, a blue picture, filling the rest. Its place in the grid is grey and says Close" />
+            </picture>
+            <figcaption>The open block's place in the grid closes it again.</figcaption>
+          </figure>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="tv">
+          <h2 id="tv">On a TV</h2>
+          <p>
+            The app installs on Android TV with its own banner in the launcher, and uses the same
+            layout as a tablet on its side, with the open block beside its grid.
+          </p>
+          <ul>
+            <li>A remote or a keyboard does the moving. A ring shows which button or tile is selected, and it stays inside a sheet while one is open.</li>
+            <li>With a video's track selected, left and right skip five seconds.</li>
+            <li>You sign in through the TV's browser. Some TV browsers ignore the link they are given, so the app also shows it, to copy into another browser on the TV.</li>
+          </ul>
+          <p>
+            Putting a channel in order still needs touch, or TalkBack's actions: a remote alone can't
+            do it yet.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="schemes">
+          <h2 id="schemes">Colour schemes</h2>
+          <p>
+            Two light and two dark. The app follows the device, or stays on the one you choose. Try
+            them on this page:
+          </p>
+          <fieldset class="schemes" data-variant="wide">
+            <legend data-visually-hidden>Colour scheme of this page</legend>
+            <label><input type="radio" name="scheme" id="scheme-device" checked /> Same as this device</label>
+            <div>
+              <label><img class="shot" src="img/scheme-light.webp" width="560" height="712" loading="lazy" alt="" /><input type="radio" name="scheme" id="scheme-light" /> Light</label>
+              <label><img class="shot" src="img/scheme-dawn.webp" width="560" height="712" loading="lazy" alt="" /><input type="radio" name="scheme" id="scheme-dawn" /> Dawn</label>
+              <label><img class="shot" src="img/scheme-dark.webp" width="560" height="712" loading="lazy" alt="" /><input type="radio" name="scheme" id="scheme-dark" /> Dark</label>
+              <label><img class="shot" src="img/scheme-dusk.webp" width="560" height="712" loading="lazy" alt="" /><input type="radio" name="scheme" id="scheme-dusk" /> Dusk</label>
+            </div>
+          </fieldset>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="missing">
+          <h2 id="missing">What it can't do</h2>
+          <ul>
+            <li>Follow or unfollow. Are.na's public API has no documented way to do it.</li>
+            <li>Edit your profile, or add collaborators to a channel. For both, the app opens Are.na's website.</li>
+            <li>Record sound. You can add a recording as a file.</li>
+          </ul>
+          <p>Planned: saved searches, and the search operators of Are.na's website.</p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="status">
+          <h2 id="status">Status</h2>
+          <p>
+            are,na isn't released yet. There is nothing to download, and the source isn't public.
+          </p>
+          <p>
+            The app has no ads and no analytics. Your sign-in is kept encrypted on the device, and
+            signing out removes it.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>are,na is an independent project, not affiliated with Are.na.</small>
+    </footer>
+  </body>
+</html>

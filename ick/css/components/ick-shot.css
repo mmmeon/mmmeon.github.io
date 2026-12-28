@@ -1,0 +1,8 @@
+/* A screen of the app. Its background is the page's own, so a hairline and
+   the app's corner mark where it ends. */
+:where(.ick-shot img) {
+  display: block;
+  box-sizing: border-box;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}

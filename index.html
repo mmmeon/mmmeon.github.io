@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Apps and tools by mmmeon, for macOS, Android, Linux and OpenWrt." />
+    <title>Apps by mmmeon</title>
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <main id="main">
+      <h1>Apps</h1>
+      <p>Apps and tools by <a href="https://mmmeon.com">mmmeon</a>. Some can be installed now, and the rest are on their way.</p>
+      <div class="app-list">
+        <article>
+          <div>
+            <h2><a href="dam/index.html">DAM</a></h2>
+            <p data-variant="note">macOS 13.3 or later. <span data-release="dam">Nightly builds</span>, on <a href="https://github.com/mmmeon/dam">GitHub</a>.</p>
+            <p>A display and audio manager made for broken MacBooks. Switch AirPlay displays, iPads, resolutions and sound from the Touch Bar, the menu or the keyboard.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of DAM" tabindex="0">
+            <li><picture><source srcset="img/dam-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/dam-light.webp" width="800" height="610" loading="lazy" alt="A sketch of DAM: a TV with an iPad beside it, a menu of audio outputs and displays, and a Touch Bar with buttons for each" /></picture></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="https://mmmeon.github.io/sewr/">sewr</a></h2>
+            <p data-variant="note">OpenWrt 25.12 or later. Beta, on <a href="https://github.com/mmmeon/sewr">GitHub</a> and <a href="https://www.npmjs.com/package/@sewr/tui">npm</a>.</p>
+            <p>A web and terminal client for OpenWrt routers. Its page has the real web interface to try, with made-up data.</p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h2><a href="pit/index.html">pit</a></h2>
+            <p data-variant="note">Linux. <span data-release="pit">Built from source</span>, on <a href="https://github.com/mmmeon/pit">GitHub</a>.</p>
+            <p>A pinentry for gpg-agent. It asks for your passphrase in a tmux popup, or in place on a terminal, and says which command wants it.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of pit" tabindex="0">
+            <li><pre><code>┌─ gpg · git commit @ work:2.0 ────────────────────────────────────────┐
+│ Please enter the passphrase to unlock the OpenPGP secret key         │
+│ "User &lt;user@example.org&gt;" · 255-bit EDDSA key, ID 3AA5C34371567BD2   │
+│ created 2024-03-01.                                                  │
+│ Passphrase: [•·•·]                                                   │
+└──────────────────────────────────────────────────────────────────────┘
+[work] 0:zsh- 2:git*</code></pre></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="pud/index.html">pud</a></h2>
+            <p data-variant="note">Linux command line. <span data-release="pud">Built from source</span>, on <a href="https://github.com/mmmeon/pud">GitHub</a>. Its app, for Android 11 or later, is not released yet.</p>
+            <p>Starts coding agent sessions on whichever of your machines has room. The app is for answering them when you are away from the keyboard.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of pud" tabindex="0">
+            <li><picture><source srcset="img/pud-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/pud-light.webp" width="384" height="544" loading="lazy" alt="A drawing of pud's app: an agent asks which database to use, with three answers as buttons" /></picture></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="5w/index.html">5w</a></h2>
+            <p data-variant="note">Linux command line. <span data-release="5W">Early releases</span>, on <a href="https://github.com/mmmeon/5W">GitHub</a>.</p>
+            <p>A task queue in a markdown file, for handing work to coding agents or people and landing only what was reviewed.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of 5w" tabindex="0">
+            <li><pre><code># Tasks
+
+## Open
+
+- [ ] #7 Say which line of the menu file is wrong @menu !2
+  The error only says "bad menu". Name the file and the line.
+- [ ] #8 Link the error page to that line @pages !1 needs:#7
+- [ ] #9 Pick the opening hours for January >owner
+
+## Done
+
+- [x] #6 Collect the old menus @menu !1 via:self</code></pre></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="https://github.com/mmmeon/pmt">pmt</a></h2>
+            <p data-variant="note">Command line, tested on Linux. <span data-release="pmt">Built from source</span>, on <a href="https://github.com/mmmeon/pmt">GitHub</a>.</p>
+            <p>Writes agent and skill files for Claude Code and other coding agents, from plain markdown prompts and one manifest.</p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h2><a href="https://github.com/mmmeon/awt">aw-watcher-tmux</a></h2>
+            <p data-variant="note">Linux. <span data-release="awt">Early release</span>, on <a href="https://github.com/mmmeon/awt">GitHub</a>.</p>
+            <p>An ActivityWatch watcher for tmux. It records what you do in tmux, and leaves out agents, scripts and other people in a shared session.</p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h2><a href="andena/index.html">are,na</a></h2>
+            <p data-variant="note">Android 8 or later, on a phone, a tablet or a TV. Not released yet.</p>
+            <p>An unofficial Are.na client: read channels, connect blocks, and add to them from any app that can share.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of are,na" tabindex="0">
+            <li><picture><source srcset="img/arena-split-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/arena-split-light.webp" width="922" height="576" loading="lazy" alt="A channel's tiles on a tablet, with the open block beside them" /></picture></li>
+            <li><picture><source srcset="img/arena-channel-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/arena-channel-light.webp" width="454" height="576" loading="lazy" alt="A channel on a phone" /></picture></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="elo/index.html">elo</a></h2>
+            <p data-variant="note">Android 8 or later, and the desktop. Not released yet.</p>
+            <p>An XMPP messaging app, with chats and private groups encrypted with OMEMO.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of elo" tabindex="0">
+            <li><img src="img/elo-wide.webp" width="778" height="576" loading="lazy" alt="The list of chats beside an open chat, with made-up people" /></li>
+            <li><img src="img/elo-chat.webp" width="800" height="495" loading="lazy" alt="A chat on a phone, in the light theme" /></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="ick/index.html">ick</a></h2>
+            <p data-variant="note">Android 8 or later, with a window on the desktop. Not released yet.</p>
+            <p>A keyboard for stickers, kaomoji and ASCII art, and a place to sort your sticker collection.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of ick" tabindex="0">
+            <li><picture><source srcset="img/ick-home-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/ick-home-light.webp" width="632" height="576" loading="lazy" alt="The collection, with two packs of test stickers" /></picture></li>
+            <li><picture><source srcset="img/ick-sticker-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/ick-sticker-light.webp" width="335" height="576" loading="lazy" alt="A sticker's card, with its name, emoji and tags" /></picture></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="sub/index.html">sub</a></h2>
+            <p data-variant="note">Linux, or a container. Not released yet.</p>
+            <p>A music server you run yourself. It puts your own files and other sources behind any Subsonic player.</p>
+          </div>
+        </article>
+        <article>
+          <div>
+            <h2><a href="sub-android/index.html">sub-android</a></h2>
+            <p data-variant="note">Android 8 or later, with a version for the Light Phone that hasn't been tried on one. Not released yet.</p>
+            <p>A player for Subsonic music servers.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of sub-android" tabindex="0">
+            <li><picture><source srcset="img/sub-android-list-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/sub-android-list-light.webp" width="416" height="478" loading="lazy" alt="A drawing of the Light Phone version: a list with artists, albums and playlists" /></picture></li>
+            <li><picture><source srcset="img/sub-android-play-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/sub-android-play-light.webp" width="416" height="478" loading="lazy" alt="A drawing of its player: a song, how far it has played, and the songs after it" /></picture></li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h2><a href="way/index.html">way</a></h2>
+            <p data-variant="note">Linux, with river 0.5.2. Not released yet.</p>
+            <p>A tiling window manager for the river Wayland compositor. Several people can share one screen, and an AI assistant can point at things with a pointer of its own.</p>
+          </div>
+          <ul role="list" aria-label="Pictures of way" tabindex="0">
+            <li><picture><source srcset="img/way-dark.webp" media="(prefers-color-scheme: dark)" /><img src="img/way-light.webp" width="768" height="432" loading="lazy" alt="A sketch of a layout: one window in the middle, with others stacked on both sides" /></picture></li>
+          </ul>
+        </article>
+      </div>
+    </main>
+  </body>
+</html>

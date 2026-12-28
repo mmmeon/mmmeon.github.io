@@ -1,0 +1,299 @@
+/* The sketch: a chat, its text field, and ick's keyboard under it (beside it
+   where there is room). The keyboard's pages are radio buttons, so they turn
+   without a script; demo.js makes what is on them buttons.
+   Everything has a fixed height and scrolls inside, so nothing around it moves. */
+:where(.ick-chat) {
+  container: ick-chat / inline-size;
+  overflow: hidden;
+  margin-block: var(--space-4);
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+:where(.ick-chat > div) {
+  display: grid;
+}
+
+:where(.ick-talk) {
+  display: grid;
+  grid-template-rows: 15rem auto;
+  min-inline-size: 0;
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+:where(.ick-log) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: start;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--gutter);
+  list-style: none;
+}
+
+/* The newest are at the bottom, and it still scrolls. */
+:where(.ick-log > :first-child) {
+  margin-block-start: auto;
+}
+
+:where(.ick-log > li) {
+  box-sizing: border-box;
+  max-inline-size: 85%;
+  margin-block-end: 0;
+  padding: var(--space-2) var(--space-3);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius);
+}
+
+:where(.ick-log > [data-from="you"]) {
+  align-self: end;
+  background: var(--color-selected);
+  border-color: transparent;
+}
+
+/* A sticker stands on its own, without a bubble. */
+:where(.ick-log > li:has(> img)) {
+  padding: 0;
+  background: none;
+  border-color: transparent;
+}
+
+:where(.ick-log img) {
+  display: block;
+  inline-size: 6rem;
+  block-size: 6rem;
+}
+
+/* ASCII art only lines up in letters of one width. */
+:where(.ick-chat [data-art]) {
+  font-family: var(--font-mono);
+  line-height: var(--leading-tight);
+}
+
+:where(.ick-field) {
+  display: flex;
+  gap: var(--space-2);
+  align-items: end;
+  padding: var(--space-2) var(--gutter) var(--gutter);
+}
+
+:where(.ick-field textarea) {
+  flex: 1;
+  box-sizing: border-box;
+  min-inline-size: 0;
+  block-size: 4.5rem;
+  resize: none;
+}
+
+:where(.ick-keyboard) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-inline-size: 0;
+  block-size: 22rem;
+}
+
+:where(.ick-tabs) {
+  display: flex;
+  gap: var(--space-1);
+  overflow-x: auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding: var(--space-2);
+  border: 0;
+}
+
+:where(.ick-tabs label) {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-content: center;
+  box-sizing: border-box;
+  min-inline-size: 2.5rem;
+  block-size: 2.5rem;
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  border: var(--border-width) solid transparent;
+  border-radius: 2em;
+}
+
+:where(.ick-tabs, .ick-keys) :where(svg) {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+
+/* Over the whole tab and see-through, so the tab is what is pressed. */
+:where(.ick-tabs input) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+}
+
+:where(.ick-tabs img) {
+  inline-size: 1.625rem;
+  block-size: 1.625rem;
+}
+
+:where(.ick-tabs label:has(:checked)) {
+  color: var(--color-text);
+  background: var(--color-selected);
+  border-color: var(--color-border-strong);
+}
+
+:where(.ick-tabs label:has(:focus-visible)) {
+  outline: var(--focus-width) solid var(--color-focus);
+  outline-offset: calc(-1 * var(--focus-width));
+}
+
+:where(.ick-pages) {
+  display: grid;
+  min-block-size: 0;
+}
+
+/* A browser without :has() shows the pages one under another. */
+@supports not selector(:has(*)) {
+  :where(.ick-pages) {
+    overflow-y: auto;
+  }
+}
+
+:where(.ick-page) {
+  box-sizing: border-box;
+  overflow-y: auto;
+  margin: 0;
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  list-style: none;
+}
+
+@supports selector(:has(*)) {
+  :where(.ick-page) {
+    display: none;
+  }
+
+  :where(.ick-keyboard:has([value="recent"]:checked) [data-page="recent"]),
+  :where(.ick-keyboard:has([value="favourites"]:checked) [data-page="favourites"]),
+  :where(.ick-keyboard:has([value="shapes"]:checked) [data-page="shapes"]),
+  :where(.ick-keyboard:has([value="kaomoji"]:checked) [data-page="kaomoji"]),
+  :where(.ick-keyboard:has([value="ascii"]:checked) [data-page="ascii"]) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-content: start;
+  }
+}
+
+:where(.ick-page > li) {
+  display: grid;
+  flex: 1 0 auto;
+  margin: 0;
+}
+
+/* Four pictures to a row on a phone, and as wide as those on a wider one. */
+:where(.ick-page > li:has(img)) {
+  flex: 0 0 calc(25% - var(--space-2) * 0.75);
+  max-inline-size: 6rem;
+}
+
+/* What a page says when it is empty. */
+:where(.ick-page > [data-note]) {
+  flex: 1 0 100%;
+  padding: var(--space-6) var(--gutter);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+:where(.ick-page > [data-note]:not(:only-child)) {
+  display: none;
+}
+
+/* The same box as text and as a button. */
+:where(.ick-page button) {
+  display: grid;
+  place-content: center;
+  inline-size: 100%;
+  margin: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  border-radius: var(--radius);
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+:where(.ick-page button:hover) {
+  background: var(--color-surface);
+}
+
+:where(.ick-page button:active) {
+  background: var(--color-selected);
+}
+
+:where(.ick-page [role="img"]) {
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  min-block-size: 2.5rem;
+  padding: var(--space-1) var(--space-2);
+  white-space: pre;
+  user-select: all;
+}
+
+:where(.ick-page button [role="img"]) {
+  user-select: none;
+}
+
+:where(.ick-page img) {
+  display: block;
+  box-sizing: border-box;
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  padding: var(--space-1);
+}
+
+:where(.ick-keys) {
+  display: flex;
+  align-items: stretch;
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+:where(.ick-keys > *) {
+  display: grid;
+  place-content: center;
+  box-sizing: border-box;
+  min-inline-size: 4rem;
+  min-block-size: 3rem;
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+:where(.ick-keys > :last-child) {
+  margin-inline-start: auto;
+}
+
+@container ick-chat (inline-size >= 44rem) {
+  :where(.ick-chat > div) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    block-size: 26rem;
+  }
+
+  :where(.ick-talk) {
+    grid-template-rows: minmax(0, 1fr) auto;
+    border-block-end: 0;
+    border-inline-end: var(--border-width) solid var(--color-border);
+  }
+
+  :where(.ick-keyboard) {
+    block-size: auto;
+    min-block-size: 0;
+  }
+}

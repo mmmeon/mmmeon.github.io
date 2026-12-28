@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="ick keeps stickers, kaomoji and ASCII art to send: an Android keyboard for any chat, and a window on a computer for sorting the collection." />
+    <title>ick: a keyboard for stickers and kaomoji</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+    <script defer src="demo.js"></script>
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>ick</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#try">Try it</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#sending">Sending</a></li>
+          <li><a href="#status">Status</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <h1 class="ick-title">
+          <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="18 18 72 72">
+            <rect x="18" y="18" width="72" height="72" rx="16" fill="currentColor" />
+            <path fill="none" stroke="var(--color-bg)" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" d="M34 38q-10 16 0 32M74 38q10 16 0 32M39 53l5-7 5 7M59 53l5-7 5 7M48 63h12" />
+          </svg>
+          ick
+        </h1>
+        <p>
+          A keyboard for Android with no letters on it. It has your stickers, 70 kaomoji and
+          some ASCII art, and types or sends them in the chat you are in.
+        </p>
+        <p>
+          The stickers are a collection you keep: packs you put in order, tag and search, on the
+          phone or in a window on a computer. ick isn't released yet.
+        </p>
+
+        <hr />
+
+        <section id="try" aria-labelledby="try-title">
+          <h2 id="try-title">Try it</h2>
+          <p>
+            Tap a kaomoji to type it, or a shape to send it. Hold a shape to make it a favourite.
+            This is a sketch of the keyboard in a made-up chat, with 35 of the kaomoji.
+          </p>
+          <noscript><p>Tapping needs JavaScript. Without it, select a kaomoji to copy it.</p></noscript>
+          <div class="ick-chat" data-variant="wide" role="group" aria-label="A sketch of ick in a chat">
+            <div>
+              <div class="ick-talk">
+                <ol class="ick-log" aria-label="Messages" tabindex="0">
+                  <li>The cat is on the table again</li>
+                  <li data-from="you"><img src="img/stickers/leaf.svg" width="96" height="96" alt="leaf sticker" /></li>
+                  <li>And the plant?</li>
+                </ol>
+                <form class="ick-field">
+                  <textarea aria-label="Message" placeholder="Message" rows="3" autocomplete="off"></textarea>
+                  <button disabled>Send</button>
+                </form>
+              </div>
+              <div class="ick-keyboard" role="group" aria-label="Keyboard">
+                <fieldset class="ick-tabs" aria-label="Pages">
+                  <label><input type="radio" name="page" value="recent" autocomplete="off" aria-label="Recent" /><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4v5h5M4.5 9a8 8 0 1 1-.5 4" /></svg></label>
+                  <label><input type="radio" name="page" value="favourites" autocomplete="off" aria-label="Favourites" /><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3.5 2.6 5.4 5.9.8-4.3 4.1 1 5.900-5.200-2.800-5.2 2.8 1-5.900-4.300-4.1 5.900-.8Z" /></svg></label>
+                  <label><input type="radio" name="page" value="shapes" autocomplete="off" aria-label="Shapes, a pack" /><img src="img/stickers/heart.svg" width="26" height="26" alt="" /></label>
+                  <label><input type="radio" name="page" value="kaomoji" autocomplete="off" aria-label="Kaomoji" checked /><span aria-hidden="true">(^_^)</span></label>
+                  <label><input type="radio" name="page" value="ascii" autocomplete="off" aria-label="ASCII art" /><span aria-hidden="true">/\_/\</span></label>
+                </fieldset>
+                <div class="ick-pages">
+                <ul class="ick-page" data-page="recent" aria-label="Recent" tabindex="0">
+                <li data-note>The ones you use show up here</li>
+                </ul>
+                <ul class="ick-page" data-page="favourites" aria-label="Favourites" tabindex="0">
+                <li><img src="img/stickers/cloud.svg" width="96" height="96" alt="cloud" /></li>
+                <li data-note>Hold a sticker to add it here</li>
+                </ul>
+                <ul class="ick-page" data-page="shapes" aria-label="Shapes" tabindex="0">
+                <li><img src="img/stickers/heart.svg" width="96" height="96" alt="heart" /></li>
+                <li><img src="img/stickers/moon.svg" width="96" height="96" alt="moon" /></li>
+                <li><img src="img/stickers/cloud.svg" width="96" height="96" alt="cloud" /></li>
+                <li><img src="img/stickers/flower.svg" width="96" height="96" alt="flower" /></li>
+                <li><img src="img/stickers/egg.svg" width="96" height="96" alt="egg" /></li>
+                <li><img src="img/stickers/leaf.svg" width="96" height="96" alt="leaf" /></li>
+                <li><img src="img/stickers/drop.svg" width="96" height="96" alt="drop" /></li>
+                <li><img src="img/stickers/star.svg" width="96" height="96" alt="star" /></li>
+                </ul>
+                <ul class="ick-page" data-page="kaomoji" aria-label="Kaomoji" tabindex="0">
+                <li><span role="img" aria-label="big smile">(＾▽＾)</span></li>
+                <li><span role="img" aria-label="smile">(◕‿◕)</span></li>
+                <li><span role="img" aria-label="joy, arms up">ヽ(・∀・)ﾉ</span></li>
+                <li><span role="img" aria-label="excited, with sparkles">(ﾉ◕ヮ◕)ﾉ*:･ﾟ✧</span></li>
+                <li><span role="img" aria-label="laugh">(≧▽≦)</span></li>
+                <li><span role="img" aria-label="proud">(￣▽￣)</span></li>
+                <li><span role="img" aria-label="heart eyes">(♥ω♥)</span></li>
+                <li><span role="img" aria-label="hug">(つ≧▽≦)つ</span></li>
+                <li><span role="img" aria-label="crying">(╥﹏╥)</span></li>
+                <li><span role="img" aria-label="sad">(´；ω；`)</span></li>
+                <li><span role="img" aria-label="sigh">(´-ω-`)</span></li>
+                <li><span role="img" aria-label="table flip">(╯°□°)╯︵ ┻━┻</span></li>
+                <li><span role="img" aria-label="putting the table back">┬─┬ノ( º _ ºノ)</span></li>
+                <li><span role="img" aria-label="angry">ヽ(`Д´)ﾉ</span></li>
+                <li><span role="img" aria-label="glare">(¬_¬)</span></li>
+                <li><span role="img" aria-label="shrug">¯\_(ツ)_/¯</span></li>
+                <li><span role="img" aria-label="surprise">(°ロ°)</span></li>
+                <li><span role="img" aria-label="confused">(・_・ヾ</span></li>
+                <li><span role="img" aria-label="nervous, sweating">(^_^;)</span></li>
+                <li><span role="img" aria-label="sunglasses">(⌐■_■)</span></li>
+                <li><span role="img" aria-label="putting on sunglasses">(•_•) ( •_•)&gt;⌐■-■ (⌐■_■)</span></li>
+                <li><span role="img" aria-label="lenny face">( ͡° ͜ʖ ͡°)</span></li>
+                <li><span role="img" aria-label="wink">(^_~)</span></li>
+                <li><span role="img" aria-label="cat">(=^･ω･^=)</span></li>
+                <li><span role="img" aria-label="cat with paws">ฅ^•ﻌ•^ฅ</span></li>
+                <li><span role="img" aria-label="bear">ʕ•ᴥ•ʔ</span></li>
+                <li><span role="img" aria-label="fish">&gt;&lt;(((º&gt;</span></li>
+                <li><span role="img" aria-label="asleep">(－_－) zzZ</span></li>
+                <li><span role="img" aria-label="dancing">♪┏(・o･)┛♪</span></li>
+                <li><span role="img" aria-label="waving hello">(・∀・)ノ</span></li>
+                <li><span role="img" aria-label="bowing">m(_ _)m</span></li>
+                <li><span role="img" aria-label="running away">ε=ε=ε=┌(;*´Д`)ﾉ</span></li>
+                <li><span role="img" aria-label="cheers">( ^_^)o自自o(^_^ )</span></li>
+                <li><span role="img" aria-label="writing a note">φ(．．)</span></li>
+                <li><span role="img" aria-label="flower for you">(◕‿◕)つ✿</span></li>
+                </ul>
+                <ul class="ick-page" data-page="ascii" aria-label="ASCII art" tabindex="0">
+                <li><span role="img" aria-label="cat" data-art> /\_/\
+( o.o )
+ &gt; ^ &lt;</span></li>
+                <li><span role="img" aria-label="rabbit" data-art>(\_/)
+(•ᴗ•)
+/ &gt; ♥</span></li>
+                <li><span role="img" aria-label="owl" data-art> ,_,
+(O,O)
+(   )
+ " "</span></li>
+                <li><span role="img" aria-label="rose" data-art>@}-&gt;--</span></li>
+                </ul>
+                </div>
+                <div class="ick-keys">
+                  <button type="button" data-variant="bare" data-key="abc" aria-label="ABC, back to the other keyboard" disabled>ABC</button>
+                  <a href="#collection" aria-label="ick, open the collection">ick</a>
+                  <button type="button" data-variant="bare" data-key="backspace" aria-label="Backspace" disabled><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 5.5H21v13H8.5L3 12ZM12 9.5l5 5M17 9.5l-5 5" /></svg></button>
+                </div>
+              </div>
+            </div>
+            <output data-visually-hidden></output>
+          </div>
+          <p>
+            On the phone, <b>ABC</b> goes back to the keyboard you had, and <b>ick</b> opens the
+            collection. Each pack has a page of its own, which starts with a + to add to it.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="collection" aria-labelledby="collection-title">
+          <h2 id="collection-title">The collection</h2>
+          <figure class="ick-shot" data-variant="margin">
+            <picture>
+              <source srcset="img/home-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="img/home-light.webp" width="342" height="312" alt="The app's first screen: a search field, a note about turning on the keyboard, and two piles of stickers called Favourites and cats" />
+            </picture>
+            <figcaption>Packs lie in piles. The discs are test pictures.</figcaption>
+          </figure>
+          <p>
+            Open a pack to see its stickers, or hold it and drag it to another place. Packs can be
+            renamed and deleted, and deleting has an undo.
+          </p>
+          <p>
+            Search looks through names, tags, emoji and the titles of packs. The same picture is
+            kept only once, whatever its file is called.
+          </p>
+          <p>
+            On a computer the collection opens in a window, with its own copy of everything. The
+            kaomoji and ASCII art are only in the keyboard.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="sorting" aria-labelledby="sorting-title">
+          <h2 id="sorting-title">One sticker, or several</h2>
+          <figure class="ick-shot" data-variant="margin">
+            <picture>
+              <source srcset="img/sticker-dark.webp" media="(prefers-color-scheme: dark)" />
+              <img src="img/sticker-light.webp" width="342" height="589" alt="A sticker opened over its pack: a large picture, buttons to favourite, move and delete it, and fields for its name, emoji and tags" loading="lazy" />
+            </picture>
+            <figcaption>A sticker's card, over the pack it is in.</figcaption>
+          </figure>
+          <p>
+            Tap a sticker to see it large and to change its name, its emoji and its tags. The
+            emoji goes along when a pack is added to WhatsApp or Telegram.
+          </p>
+          <p>
+            Hold one to select it, then tap others. What is selected can be moved to another pack,
+            tagged, made a favourite or deleted, all at once. On the phone it can also be shared.
+          </p>
+          <h3>Adding more</h3>
+          <ul>
+            <li><strong>Pictures:</strong> PNG, WebP and GIF, moving or still, and JPEG.</li>
+            <li><strong>Packs:</strong> a zip or a <code>.wastickers</code> file, with its title, author and emoji if it has them.</li>
+            <li><strong>Signal packs:</strong> a <code>signal.art</code> link. It needs no account.</li>
+          </ul>
+          <p>
+            On the phone they come in through the +, or shared or opened from another app. ick asks
+            which pack they go in, or makes a new one.
+          </p>
+          <p>
+            On a computer, ick can use
+            <a href="https://github.com/laggykiller/sticker-convert">sticker-convert</a>, a separate
+            program you install yourself, to download packs from other links, such as Telegram and
+            LINE, and to convert videos.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="sending" aria-labelledby="sending-title">
+          <h2 id="sending-title">What each app gets</h2>
+          <p>
+            Apps differ in the pictures they take from a keyboard. ick reads what the text field
+            says it accepts and sends the file as it is, or converts it. A moving WebP or PNG becomes
+            a GIF of at most 384 pixels. If the field takes no pictures, the sticker goes to the app
+            the way a shared file does.
+          </p>
+          <table data-variant="stack">
+            <thead>
+              <tr><th scope="col">App</th><th scope="col">From the keyboard</th><th scope="col">As a whole pack</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Signal</th>
+                <td data-label="From the keyboard">Stickers, moving ones as a GIF. Tried on a phone, and it works.</td>
+                <td data-label="As a whole pack">No. Signal has no way for another app to add a pack.</td>
+              </tr>
+              <tr>
+                <th scope="row">WhatsApp</th>
+                <td data-label="From the keyboard">Still stickers as WebP, 512 by 512. Not tried in the real app yet.</td>
+                <td data-label="As a whole pack">3 to 30 stickers that all move or all don't, so one pack may become several. Not tried yet.</td>
+              </tr>
+              <tr>
+                <th scope="row">Telegram</th>
+                <td data-label="From the keyboard">The picture, or a PNG of at most 512 pixels. Not tried in the real app yet.</td>
+                <td data-label="As a whole pack">Up to 120 stickers that don't move. Moving ones are left out. Not tried yet.</td>
+              </tr>
+            </tbody>
+          </table>
+          <p>
+            A pack can also be shared as a zip, which ick opens again on another phone or computer.
+          </p>
+          <p data-variant="note">ick isn't made by or connected to Signal, WhatsApp or Telegram.</p>
+        </section>
+
+        <hr />
+
+        <section id="privacy" aria-labelledby="privacy-title">
+          <h2 id="privacy-title">Permission and backup</h2>
+          <p>
+            The Android app has one permission, the internet. It uses it for one thing: to download
+            a Signal pack when you give it a link. There is no account.
+          </p>
+          <p>
+            The collection stays on the device, and Android's own backup leaves it out, so ick makes
+            one itself: a zip with the pictures and everything about them. Opening it adds what is
+            missing and changes nothing else, which is also how a collection moves from a computer to
+            a phone.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="other-apps" aria-labelledby="other-apps-title">
+          <h2 id="other-apps-title">In another app</h2>
+          <p>
+            The panel in the keyboard is a module of its own, for Android and desktop apps made with
+            Compose Multiplatform. It says what was picked, and the app does the sending:
+          </p>
+          <pre tabindex="0"><code>StickerPanel(
+    library, images,
+    onSticker = { send(store.file(it), it.type.mime) },
+    onText = { insert(it) },
+)</code></pre>
+          <p>
+            With <code>stickers = false</code> it has only the kaomoji and ASCII art, for an app that
+            can't send pictures. The modules aren't published yet either.
+          </p>
+        </section>
+
+        <hr />
+
+        <section id="status" aria-labelledby="status-title">
+          <h2 id="status-title">Status</h2>
+          <p>
+            Not released. The keyboard and the window both work, but there is nothing to download
+            yet. The keyboard needs Android 8 or later.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <p><small>ick, not released yet.</small></p>
+    </footer>
+  </body>
+</html>

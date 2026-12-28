@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="pit is a pinentry for gpg-agent that asks for your passphrase in a tmux popup, or in place on a terminal. It says which command asked." />
+    <title>pit: a pinentry for terminals and tmux</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>pit</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#where">Where it asks</a></li>
+          <li><a href="#looks">Looks</a></li>
+          <li><a href="#passphrase">Your passphrase</a></li>
+          <li><a href="#install">Install</a></li>
+          <li><a href="https://github.com/mmmeon/pit">GitHub</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>pit</h1>
+            <p>
+              When gpg needs a passphrase, a pinentry is the program that asks for it. pit asks in
+              a tmux popup, on the terminal you are using, and says which command wants it.
+            </p>
+            <p>Outside tmux it asks in place, on the terminal the command was run from.</p>
+            <p>
+              <a href="#install" data-variant="button main">Install</a>
+              <a href="https://github.com/mmmeon/pit" data-variant="button">Source code</a>
+            </p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>Early <a href="https://github.com/mmmeon/pit/releases">releases</a></dd></div>
+            <div><dt>Runs on</dt><dd>Linux</dd></div>
+            <div><dt>tmux</dt><dd>3.3 or later, optional</dd></div>
+            <div><dt>Written in</dt><dd>Rust</dd></div>
+            <div><dt>Licence</dt><dd><a href="https://github.com/mmmeon/pit/blob/main/LICENSE">MIT</a></dd></div>
+          </dl>
+        </header>
+
+          <figure data-variant="wide">
+            <pre tabindex="0"><code>┌─ gpg · git commit @ work:2.0 ────────────────────────────────────────┐
+│ Please enter the passphrase to unlock the OpenPGP secret key         │
+│ "User &lt;user@example.org&gt;" · 255-bit EDDSA key, ID 3AA5C34371567BD2   │
+│ created 2024-03-01.                                                  │
+│ Passphrase: [•·•·]                                                   │
+└──────────────────────────────────────────────────────────────────────┘
+[work] 0:zsh- 2:git*</code></pre>
+            <figcaption>The popup along the bottom of tmux, which is the default. The title names the command and the pane that asked.</figcaption>
+          </figure>
+
+        <hr />
+
+        <section aria-labelledby="where">
+          <h2 id="where">Where it asks</h2>
+          <ul>
+            <li><strong>In tmux,</strong> on the client you used last. Your other clients get a note in the status line that says where the prompt is.</li>
+            <li><strong>In the pane itself,</strong> when the command that asked has it to itself.</li>
+            <li><strong>On a plain terminal,</strong> under the command, with no popup.</li>
+            <li><strong>In a graphical pinentry,</strong> if you name one and there is a display.</li>
+            <li><strong>Later,</strong> if you turn that on. A prompt with nowhere to go waits until you run <code>pit answer</code> in any terminal, or gpg-agent's timeout ends it.</li>
+          </ul>
+          <p>
+            It never opens on a read-only client, or on someone else's client in a shared session,
+            where they could see the prompt and answer it. It also skips a terminal that another
+            program is reading, so the two don't share what you type.
+          </p>
+          <figure>
+            <pre tabindex="0"><code>~/src $ git commit -S -m 'Fix typo'
+ Please enter the passphrase to unlock the OpenPGP secret key
+ "User &lt;user@example.org&gt;" · 255-bit EDDSA key, ID 3AA5C34371567BD2
+ created 2024-03-01.
+ Passphrase: [••··]</code></pre>
+            <figcaption>In place, on a terminal outside tmux.</figcaption>
+          </figure>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="looks">
+          <h2 id="looks">Looks</h2>
+          <p>
+            Besides the bar there is a centered box, and a single line with the description summed
+            up in its title. You can also choose which details are shown, and write the text before
+            them yourself.
+          </p>
+          <figure>
+            <pre tabindex="0"><code>┌─ gpg · git commit @ work:2.0 ─────────────────────────────────┐
+│ Please enter the passphrase to unlock the OpenPGP secret key: │
+│ "User &lt;user@example.org&gt;"                                     │
+│ 255-bit EDDSA key, ID 3AA5C34371567BD2,                       │
+│ created 2024-03-01.                                           │
+│                                                               │
+│ Passphrase: [•••·]                                            │
+└───────────────────────────────────────────────────────────────┘</code></pre>
+            <figcaption>The box.</figcaption>
+          </figure>
+          <figure>
+            <pre tabindex="0"><code>┌─ gpg · User &lt;user@example.org&gt; · git commi… ─┐
+│ Passphrase: [••·•]                           │
+└──────────────────────────────────────────────┘</code></pre>
+            <figcaption>The line.</figcaption>
+          </figure>
+          <p>
+            pit answers for more than passphrases: a card's PIN, a new passphrase typed twice, and
+            questions such as whether ssh may use a key.
+          </p>
+          <figure>
+            <pre tabindex="0"><code>┌─ gpg · git commit @ work:2.0 ──────────────────────┐
+│ An ssh process requested the use of key            │
+│ SHA256:Xg5lV0wHqR6c8eZ9o1C3pJ2bDkF4aT7nYyLmQsUvWiE │
+│ (user@laptop)                                      │
+│ Do you want to allow this?                         │
+│                                                    │
+│ ⏎ Allow   d Deny   esc Cancel                      │
+└────────────────────────────────────────────────────┘</code></pre>
+            <figcaption>A question from gpg-agent.</figcaption>
+          </figure>
+          <p>
+            <code>pit preview</code> shows any of them with your settings, from made-up keys.
+            Nothing typed there is kept.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="passphrase">
+          <h2 id="passphrase">Your passphrase</h2>
+          <ul>
+            <li><strong>Its length isn't shown.</strong> The marker is always four characters wide and changes with each key. A dot per character, or nothing at all, are settings.</li>
+            <li><strong>In memory,</strong> it is wiped when it is no longer needed, and pit asks the system to keep it out of swap. How much can be kept out depends on your system's limits.</li>
+            <li><strong>Other programs</strong> you run can't attach to pit to read its memory, and it leaves no core dump. Root still can.</li>
+            <li><strong>The command's name</strong> is shown short, because a whole command line might hold a secret. A setting shows all of it.</li>
+            <li><strong>Hooks,</strong> which can run when a prompt opens and closes, are never given the passphrase.</li>
+          </ul>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="install">
+          <h2 id="install">Install</h2>
+          <p>
+            <a href="https://github.com/mmmeon/pit/releases">The releases</a> have a program for Linux on x86-64 and on
+            ARM. Unpack one and put <code>pit</code> on your <code>PATH</code>. To check that a download was built on
+            GitHub from the public source, use the GitHub command line tool:
+          </p>
+          <pre tabindex="0"><code>gh attestation verify --repo mmmeon/pit FILE</code></pre>
+          <p>Or build it with Rust, 1.85 or later:</p>
+          <pre tabindex="0"><code>cargo install --git https://github.com/mmmeon/pit</code></pre>
+          <p>Name it in <code>~/.gnupg/gpg-agent.conf</code>, with its full path:</p>
+          <pre tabindex="0"><code>pinentry-program /path/to/pit</code></pre>
+          <p>Then have gpg-agent read that, and look at a sample prompt:</p>
+          <pre tabindex="0"><code>gpg-connect-agent reloadagent /bye
+pit preview</code></pre>
+          <p>
+            Settings are optional. <a href="https://github.com/mmmeon/pit/blob/main/config.toml">The sample file</a> explains
+            each one, and goes in <code>~/.config/pit/config.toml</code>.
+            <a href="https://github.com/mmmeon/pit/blob/main/awkward.md">Awkward scenarios</a> says what happens with pipes,
+            proxies and full-screen programs.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>pit, by <a href="https://mmmeon.com">mmmeon</a>. The names and keys in the pictures are made up.</small>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+/* A drawing of the app on a phone: the rail of sessions, and one of them open.
+   It is a picture (role="img" on the box, with a label), made of text so that
+   it follows light and dark. Lengths are em of the drawing's own text. */
+:where(.phone) {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: 3.5em minmax(0, 1fr);
+  block-size: 34rem;
+  overflow: hidden;
+  font-size: var(--text-sm);
+  line-height: var(--leading-tight);
+  background: var(--color-bg);
+  border: var(--border-width) solid var(--color-border);
+}
+
+:where(.phone p) {
+  margin: 0;
+}
+
+/* The rail. The open session's tab has the ground of the conversation. */
+:where(.phone-rail) {
+  --rail: color-mix(in oklab, var(--color-text) 10%, var(--color-bg));
+  display: flex;
+  flex-direction: column;
+  background: var(--rail);
+}
+
+:where(.phone-rail > *) {
+  display: grid;
+  place-items: center;
+  block-size: 3.6em;
+}
+
+:where(.phone-rail > :last-child) {
+  margin-block-start: auto;
+}
+
+:where(.phone-rail > [data-open]) {
+  background: var(--color-bg);
+}
+
+:where(.phone-rail b) {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 2.6em;
+  block-size: 2.6em;
+  font-weight: var(--weight-normal);
+  color: var(--color-bg);
+  background: var(--color-series-1);
+  border-radius: 50%;
+}
+
+:where(.phone-rail > :nth-child(3) b) {
+  background: var(--color-series-2);
+}
+
+:where(.phone-rail > :nth-child(4) b) {
+  background: var(--color-series-3);
+}
+
+/* Something new that needs you. */
+:where(.phone-rail [data-new] b)::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  inline-size: 0.8em;
+  block-size: 0.8em;
+  background: var(--color-text);
+  border-radius: 50%;
+}
+
+:where(.phone svg) {
+  inline-size: 1.4em;
+  block-size: 1.4em;
+  fill: none;
+  stroke: var(--color-text-muted);
+  stroke-width: 1.5;
+}
+
+/* The conversation. No bubbles: yours is set further in, and greyer. */
+:where(.phone-chat) {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-inline-size: 0;
+}
+
+:where(.phone-chat > *) {
+  margin-inline: var(--space-3);
+}
+
+:where(.phone-chat > header) {
+  padding-block: var(--space-2);
+  border-block-end: var(--border-width) solid var(--color-border);
+}
+
+:where(.phone-chat > header strong) {
+  display: block;
+}
+
+:where(.phone-chat small) {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: var(--text-xs);
+}
+
+:where(.phone-chat > :not(header) > small) {
+  color: var(--color-text-muted);
+}
+
+:where(.phone-chat > [data-mine]) {
+  margin-inline-start: 3em;
+  color: var(--color-text-muted);
+}
+
+:where(.phone-card) {
+  display: grid;
+  gap: var(--space-2);
+}
+
+:where(.phone-card > span) {
+  padding: var(--space-2) var(--space-3);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: 0.6em;
+}
+
+:where(.phone-chat > footer) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  block-size: 3.6em;
+  margin-block-start: auto;
+  color: var(--color-text-muted);
+  border-block-start: var(--border-width) solid var(--color-border);
+}

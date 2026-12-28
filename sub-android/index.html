@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="sub-android is a player for Subsonic music servers, for Android phones, with a smaller version for the Light Phone. It isn't released yet." />
+    <title>sub-android: a Subsonic player</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/theme.css" />
+  </head>
+  <body style="--page: 72rem">
+    <a href="#main">Skip to content</a>
+    <header>
+      <strong>sub-android</strong>
+      <nav aria-label="Sections">
+        <menu>
+          <li><a href="#light">Light Phone</a></li>
+          <li><a href="#offline">Offline</a></li>
+          <li><a href="#server">Server</a></li>
+          <li><a href="#status">Status</a></li>
+          <li><a href="../sub/">sub</a></li>
+        </menu>
+      </nav>
+    </header>
+    <main id="main">
+      <article class="editorial">
+        <header data-variant="wide">
+          <div>
+            <h1>sub-android</h1>
+            <p>
+              A music player for Subsonic servers. There is an app for Android phones, and a smaller
+              one for the Light Phone, made of the same code.
+            </p>
+            <p>
+              You sign in to a server that has your music, such as <a href="../sub/">sub</a>. The Android app
+              can also run sub inside itself, and then needs no other server.
+            </p>
+            <p>It isn't released yet, so there is nothing to download, and it has no final name.</p>
+          </div>
+          <dl data-variant="pairs">
+            <div><dt>Status</dt><dd>In progress, not released</dd></div>
+            <div><dt>Phone</dt><dd>Android 8 or later</dd></div>
+            <div><dt>Light Phone</dt><dd>Built, not tried on one</dd></div>
+            <div><dt>Written in</dt><dd>Kotlin, with Compose</dd></div>
+            <div><dt>Licence</dt><dd>MIT</dd></div>
+          </dl>
+        </header>
+
+        <hr />
+
+        <section aria-labelledby="light">
+          <h2 id="light">On the Light Phone</h2>
+          <p>
+            It is a tool, as apps are called there, with lists, one line for each thing, and no covers.
+          </p>
+          <figure data-variant="wide">
+            <div class="screens">
+              <div class="screen" data-device="light" role="img" aria-label="The tool's first screen, called Sub: Artists, Newest albums, Albums A to Z, Playlists, Starred, Search, Server and Light / dark, with Now playing at the bottom.">
+                <header><span></span><b>Sub</b><span></span></header>
+                <div class="screen-rows">
+                  <b>Artists</b>
+                  <b>Newest albums</b>
+                  <b>Albums A to Z</b>
+                  <b>Playlists</b>
+                  <b>Starred</b>
+                  <b>Search</b>
+                  <b>Server</b>
+                  <b>Light / dark</b>
+                </div>
+                <footer><b>Now playing</b></footer>
+              </div>
+              <div class="screen" data-device="light" role="img" aria-label="Now playing: Harbour Lights by Nell Varga, from the album Low Tide, at 1:38 of 4:05, with a bar to seek in. Below it the queue, with the current song marked, and buttons for previous, pause and next.">
+                <header><svg viewBox="0 0 24 24"><path d="M15.500 4 7 12l8.500 8 1.400-1.500L10 12l6.900-6.500z" /></svg><b>Now playing</b><span></span></header>
+                <div>
+                  <b>Harbour Lights</b>
+                  <small>Nell Varga · Low Tide</small>
+                  <div class="screen-seek"></div>
+                  <small>1:38 / 4:05</small>
+                </div>
+                <div class="screen-rows">
+                  <b>Slack Water</b>
+                  <b>&gt; Harbour Lights</b>
+                  <b>Salt on the Glass</b>
+                  <b>Ferry, Last Run</b>
+                </div>
+                <footer>
+                  <svg viewBox="0 0 24 24"><path d="M12 5v14l-9-7zM21 5v14l-9-7z" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zM14 5h4v14h-4z" /></svg>
+                  <svg viewBox="0 0 24 24"><path d="M3 5l9 7-9 7zM12 5l9 7-9 7z" /></svg>
+                </footer>
+              </div>
+            </div>
+            <figcaption>Drawings of the first screen and the player, with made-up songs. The tool has not run on the phone yet.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Browse</strong> artists, albums, playlists and starred songs, or search.</li>
+            <li><strong>Play</strong> goes on when the tool is closed.</li>
+            <li><strong>The queue</strong> is kept on the server, so you can go on with it on another device.</li>
+            <li><strong>Light or dark</strong> is a line on the first screen.</li>
+          </ul>
+          <p>
+            It is made with Light's own <a href="https://github.com/lightphone/light-sdk">SDK for tools</a>, but it is
+            a separate project. The Light Phone company didn't make it and doesn't endorse it.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="phone">
+          <h2 id="phone">On an Android phone</h2>
+          <figure data-variant="margin">
+            <div class="screen" data-device="android" role="img" aria-label="The Android app: tabs for artists, albums, playlists, starred and more, a list of the newest albums with covers, and at the bottom the song that plays, with a seek bar and buttons.">
+              <div class="screen-tabs" data-main><span>Artists</span><span>Albums</span><span>Playlists</span><span>Starred</span><span>Radio</span><span>Downloads</span></div>
+              <div class="screen-tabs"><strong>Newest</strong><span>Recently played</span><span>Most played</span><span>Random</span></div>
+              <div>
+                <div class="screen-song"><i></i><p><b>Low Tide</b><small>Nell Varga · 2024 · 9 songs</small></p></div>
+                <div class="screen-song"><i></i><p><b>Orchard Songs</b><small>Tin Orchard · 2023 · 12 songs</small></p></div>
+                <div class="screen-song"><i></i><p><b>Signal Boxes</b><small>Ostrava Nine · 2023 · 7 songs</small></p></div>
+                <div class="screen-song"><i></i><p><b>Paper Weather</b><small>June Amsel · 2021 · 10 songs</small></p></div>
+                <div class="screen-song"><i></i><p><b>Night Ferry</b><small>Nell Varga · 2020 · 8 songs</small></p></div>
+              </div>
+              <footer>
+                <div class="screen-song"><i></i><p><b>Harbour Lights</b><small>Nell Varga</small><small>1:38 / 4:05</small></p></div>
+                <div class="screen-seek"></div>
+                <div class="screen-buttons"><span>Prev</span><span>Pause</span><span>Next</span>Queue</div>
+              </footer>
+            </div>
+            <figcaption>A drawing of the app, with made-up albums. Its screens are plain, and their look is not settled.</figcaption>
+          </figure>
+          <ul>
+            <li><strong>Albums</strong> by newest, most played, genre or at random.</li>
+            <li><strong>Playlists</strong> to make, rename, put in order and add to.</li>
+            <li><strong>The queue</strong> with play next, shuffle and repeat, kept on the server.</li>
+            <li><strong>Lyrics</strong> that follow the song, word by word where the server has the times.</li>
+            <li><strong>A mix</strong> of similar songs from any song, and internet radio.</li>
+            <li><strong>Several servers</strong> saved, one in use at a time.</li>
+          </ul>
+          <p>
+            It is built to work with the notification's buttons, Android Auto and a spoken “play” as
+            well. The spoken one is untested.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="offline">
+          <h2 id="offline">Without a connection</h2>
+          <p>
+            The Android app downloads songs, albums and playlists from your server, and plays them
+            in airplane mode. A song you star or rate then, and what you listen to, is
+            sent once the server is back.
+          </p>
+          <p>
+            It also keeps songs you have played, up to 1&nbsp;GB. You can set a lower quality for mobile
+            data than for Wi&#8209;Fi.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="server">
+          <h2 id="server">A server in the phone</h2>
+          <p>
+            The Android app can start <a href="../sub/">sub</a> on the phone itself, and plays from it as from any other
+            server. You add the sources in the app: Qobuz, SoundCloud, Spotify's catalogue, another
+            Subsonic server, the Internet Archive or Audius. What each needs, and which of
+            them are unofficial, is on <a href="../sub/#sources">sub's page</a>.
+          </p>
+          <p>
+            Only the phone can reach that server, unless you share it on your local network. Other devices
+            then sign in as a guest, over plain HTTP. It can't play the music files that are on the phone yet.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="status">
+          <h2 id="status">What works so far</h2>
+          <p>
+            On a real phone: browsing the library, playlists, downloads, airplane mode and the mix.
+          </p>
+          <p>Built, but still to be tried on a phone:</p>
+          <ul>
+            <li>everything on the Light Phone;</li>
+            <li>signing in to services for the server in the phone, and sharing it;</li>
+            <li>stars, ratings and plays sent after a time offline.</li>
+          </ul>
+          <p>
+            So far it has been tested with sub. Other Subsonic servers should work, but are untested.
+          </p>
+        </section>
+
+        <hr />
+
+        <section aria-labelledby="sub">
+          <h2 id="sub">The server it was made for</h2>
+          <p>
+            <a href="../sub/">sub</a> puts your own files and your accounts at several music services in one library.
+            Any Subsonic player can use it, and this one needs nothing from it that is not in
+            the Subsonic API or its open extensions.
+          </p>
+        </section>
+      </article>
+    </main>
+    <footer>
+      <small>sub-android, by <a href="https://mmmeon.com">mmmeon</a>. See also <a href="../sub/">sub</a>.</small>
+    </footer>
+  </body>
+</html>

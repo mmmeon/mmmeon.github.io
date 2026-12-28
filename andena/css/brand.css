@@ -1,0 +1,46 @@
+/* Tier 3: the brand. The app's four colour schemes, from its design/Theme.kt. Light and Dark
+   follow the OS. Choosing one in the page's Colour schemes section sets it on
+   the whole page through :has(); a browser without :has() keeps following the
+   OS, and shots.css hides the choice there.
+
+   Muted text is not the app's secondary grey: that is below 4.5:1 on the
+   background, so tokens.css's own mix stays. */
+@layer tokens {
+  :root {
+    --color-bg: light-dark(oklch(1 0 0), oklch(0.173 0 0));
+    --color-text: light-dark(oklch(0 0 0), oklch(0.9612 0 0));
+    --color-accent: light-dark(oklch(0.2287 0.1458 264.2), oklch(0.7400 0.1143 278.8));
+    --color-accent-hover: color-mix(in oklab, var(--color-accent) 80%, var(--color-text));
+    --color-link: var(--color-accent);
+    --color-focus: var(--color-accent);
+    --color-link-visited: color-mix(in oklab, var(--color-accent) 50%, var(--color-text-muted));
+
+    /* A public and a private channel. */
+    --color-success: light-dark(oklch(0.5267 0.1567 142.6), oklch(0.7895 0.1459 142.8));
+    --color-danger: light-dark(oklch(0.5383 0.1601 24.3), oklch(0.7425 0.1246 20.5));
+  }
+
+  :root:has(#scheme-light:checked) {
+    color-scheme: light;
+  }
+
+  :root:has(#scheme-dawn:checked) {
+    color-scheme: light;
+    --color-bg: oklch(0.9748 0.0119 79.8);
+    --color-text: oklch(0.2235 0.0184 70.4);
+    --color-success: oklch(0.5145 0.1362 142.5);
+    --color-danger: oklch(0.5316 0.1540 31.0);
+  }
+
+  :root:has(#scheme-dark:checked) {
+    color-scheme: dark;
+  }
+
+  :root:has(#scheme-dusk:checked) {
+    color-scheme: dark;
+    --color-bg: oklch(0.2079 0.0100 67.2);
+    --color-text: oklch(0.9288 0.0188 75.3);
+    --color-success: oklch(0.7994 0.1288 140.4);
+    --color-danger: oklch(0.7573 0.1192 32.7);
+  }
+}

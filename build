@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Build the site into _site/.
+
+index.html is written by hand and works as it is. This copies it with the app
+folders, and fills in what GitHub knows:
+
+- <span data-release="repo"> gets the repo's release state.
+- A public repo that the page doesn't link to is added to the end of the list,
+  with its GitHub description. Forks and archived repos are left out.
+
+Only index.html, css/, img/ and folders with an index.html are published.
+If GitHub can't be read the build fails, and the live site stays as it was.
+"""
+
+import json
+import os
+import re
+import shutil
+import sys
+import urllib.request
+from html import escape
+from pathlib import Path
+
+OWNER = "mmmeon"
+SKIP = {OWNER, f"{OWNER}.github.io"}
+ROOT = Path(__file__).resolve().parent
+OUT = ROOT / "_site"
+
+
+def api(path):
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "site-build"}
+    if token := os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {token}"
+    request = urllib.request.Request(f"https://api.github.com/{path}", headers=headers)
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.load(response)
+
+
+def release_state(repo):
+    releases = [r for r in api(f"repos/{OWNER}/{repo}/releases?per_page=100") if not r["draft"]]
+    if not releases:
+        return "Built from source"
+    stable = [r for r in releases if not r["prerelease"]]
+    release = (stable or releases)[0]
+    version = re.search(r"\d+(\.\d+)+\S*", release["tag_name"])
+    if stable:
+        return f"Version {version[0]}" if version else "Released"
+    return f"Prerelease {version[0]}" if version else "Nightly builds"
+
+
+def article(repo):
+    url = repo["html_url"]
+    home = repo["homepage"] or ""
+    link = home if home.startswith("https://") else url
+    text = f"\n            <p>{escape(repo['description'])}</p>" if repo["description"] else ""
+    return f"""        <article>
+          <div>
+            <h2><a href="{escape(link)}">{escape(repo["name"])}</a></h2>
+            <p data-variant="note">{escape(release_state(repo["name"]))}, on <a href="{escape(url)}">GitHub</a>.</p>{text}
+          </div>
+        </article>
+"""
+
+
+def build_index(page, repos):
+    listed = {m.lower() for m in re.findall(rf"github\.com/{OWNER}/([\w.-]+)", page)}
+    new = [r for r in repos if r["name"].lower() not in listed]
+    end = "      </div>\n    </main>"
+    if page.count(end) != 1:
+        sys.exit("index.html: can't find the end of the app list")
+    page = page.replace(end, "".join(map(article, new)) + end)
+    page = re.sub(
+        r'<span data-release="([\w.-]+)">[^<]*</span>',
+        lambda m: escape(release_state(m[1])),
+        page,
+    )
+    if "data-release" in page:
+        sys.exit("index.html: a data-release span wasn't filled in")
+    print("added from GitHub:", ", ".join(r["name"] for r in new) or "none")
+    return page
+
+
+def main():
+    # This endpoint only ever returns public repos, whatever the token can see.
+    repos = [
+        r
+        for r in api(f"users/{OWNER}/repos?per_page=100&sort=full_name")
+        if not (r["private"] or r["fork"] or r["archived"] or r["name"] in SKIP)
+    ]
+    index = build_index((ROOT / "index.html").read_text(), repos)
+
+    folders = sorted(p.parent.name for p in ROOT.glob("[!._]*/index.html"))
+    for repo in repos:
+        if repo["has_pages"] and repo["name"] in folders:
+            print(f"::warning::{repo['name']}/ is also served by that repo's own Pages")
+
+    shutil.rmtree(OUT, ignore_errors=True)
+    OUT.mkdir()
+    for name in ["css", "img", *folders]:
+        shutil.copytree(ROOT / name, OUT / name)
+    (OUT / "index.html").write_text(index)
+
+
+main()
