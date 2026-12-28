@@ -4,7 +4,11 @@
    Every part keeps its box whatever the state, so nothing around it moves. */
 :where(.dam-demo) {
   container: dam-demo / inline-size;
-  border-block: var(--border-width) solid var(--color-border);
+  border-block-start: var(--border-width) solid var(--color-border);
+}
+
+:where(* + .dam-demo) {
+  margin-block-start: var(--space-5);
 }
 
 :where(.dam-desk) {
