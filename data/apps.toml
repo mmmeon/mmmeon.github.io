@@ -1,5 +1,5 @@
 # The index, in order. A public repo that isn't here is added after these, from GitHub alone.
-# repo: its name on GitHub; without one the app shows as not released yet.
+# repo: its name on GitHub; without one the app shows as unreleased.
 # text: leave it out to use the GitHub description. extra: more for the note, as HTML.
 
 [[app]]
@@ -46,7 +46,7 @@ name = 'pud'
 page = 'pud/'
 repo = 'pud'
 needs = 'Linux command line'
-extra = 'Its app, for Android 11 or later, is not released yet.'
+extra = 'Its app, for Android 11 or later, is unreleased.'
 text = 'Starts coding agent sessions on whichever of your machines has room. The app is for answering them when you are away from the keyboard.'
 
 [[app.pictures]]

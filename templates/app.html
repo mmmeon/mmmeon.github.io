@@ -4,7 +4,7 @@
             <h2><a href="{{ app.page }}">{{ app.name }}</a></h2>
             <p data-variant="note">
               {%- if app.needs is defined %}{{ app.needs }}. {% endif %}
-              {%- if not repo %}Not released yet.
+              {%- if not repo %}Unreleased.
               {%- else %}
                 {%- if repo.release %}<a href="{{ repo.release.url }}">{{ repo.release.label }}</a>, <time datetime="{{ repo.release.date }}">{{ repo.release.date | date(format="%-d %B %Y") }}</time>
                 {%- else %}Built from source{% endif %}, on <a href="{{ repo.url }}">GitHub</a>.
